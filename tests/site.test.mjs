@@ -287,6 +287,18 @@ try {
       const ok = await page.evaluate((i) => { const b = document.getElementById(i); return b.classList.contains('in') && [...b.querySelectorAll('.pf-lv, .pf-sw, .pf-media')].every((el) => +getComputedStyle(el).opacity > .95); }, id);
       check(`brand "${id}" finishes animating in and is fully visible`, ok);
     }
+    const order = await page.evaluate(() => [...document.querySelectorAll('#pfPosters [data-full]')].slice(0, 4).map((e) => e.getAttribute('data-full').replace(/^.*\/pt-|\.webp$/g, '')));
+    check('posters start with Samsung, Prizor, then the Arabic posters', order.join() === 's26,prizor,ar-zahrah,ar-kerala', order.join());
+    await page.evaluate(() => document.getElementById('creatives').scrollIntoView()); await sleep(600);
+    await page.locator('.pf-f[data-f="health"]').tap(); await sleep(700);
+    const shown = await page.evaluate(() => [...document.querySelectorAll('#pfPosters .pf-poster:not(.pf-more)')].filter((e) => !e.classList.contains('is-hidden')).map((e) => e.getAttribute('data-cat')));
+    check('the Healthcare filter shows only the 7 healthcare posters', shown.length === 7 && shown.every((c) => c === 'health'), shown.join());
+    await page.locator('#pfPosters .pf-poster:not(.is-hidden)').first().tap(); await sleep(450);
+    const c1 = await page.textContent('#lbCount'); await page.locator('#lbNext').tap(); await sleep(450); const c2 = await page.textContent('#lbCount');
+    check('the viewer steps through the filtered posters', c1.trim() === '1 / 7' && c2.trim() === '2 / 7', `${c1} → ${c2}`);
+    await page.keyboard.press('Escape'); await sleep(200);
+    await page.locator('.pf-f[data-f="all"]').tap(); await sleep(700);
+    check('"All" brings every poster back', await page.evaluate(() => !document.querySelector('#pfPosters .is-hidden')));
     check('no errors on the portfolio', !page.errors.length, [...new Set(page.errors)].join(' | '));
     await page.ctx.close();
   }
