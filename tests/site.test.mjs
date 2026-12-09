@@ -149,9 +149,13 @@ try {
 
     await page.evaluate(() => document.getElementById('rvTrack').scrollIntoView({ block: 'center' })); await sleep(800);
     const x = () => page.$eval('#rvRail', (e) => new DOMMatrix(getComputedStyle(e).transform).m41);
-    let a = await x(); await sleep(800); const drift = a - (await x());
+    // the rail loops, so movement is measured around the loop (a wrap mid-measurement is not a failure)
+    const cycle = await page.$eval('#rvRail', (e) => { const g = parseFloat(getComputedStyle(e).columnGap) || 20; return [...e.children].filter((c) => !c.classList.contains('clone')).reduce((s, c) => s + c.offsetWidth + g, 0); });
+    const moved = (from, to) => { const d = (((from - to) % cycle) + cycle) % cycle; return d > cycle / 2 ? d - cycle : d; };
+    let a = await x(); await sleep(800); const drift = moved(a, await x());
     a = await x(); await page.click('#rvNext'); await sleep(800);
-    check('reviews "next" arrow moves the cards', a - (await x()) - drift > 150);
+    const step = moved(a, await x()) - drift;
+    check('reviews "next" arrow moves the cards', step > 150, `moved ${Math.round(step)}px`);
 
     await page.click('#waFab'); await sleep(300);
     check('WhatsApp chat card opens', await page.evaluate(() => !document.getElementById('waCard').hidden));
