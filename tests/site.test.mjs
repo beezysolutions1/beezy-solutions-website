@@ -222,6 +222,15 @@ try {
     await page.ctx.close();
   }
 
+  {
+    const page = await newPage({ ...devices['Pixel 7'], reducedMotion: 'reduce' });
+    await page.goto(BASE + '/portfolio.html');
+    await page.evaluate(() => document.getElementById('riya').scrollIntoView({ block: 'center' })); await sleep(2500);
+    const vis = await page.evaluate(() => { const b = document.getElementById('riya'); return b.classList.contains('in') && [...b.querySelectorAll('.pf-lv, .pf-media, h3 .w > span')].every((el) => +getComputedStyle(el).opacity > .95); });
+    check('portfolio brands still appear with reduced motion (battery saver)', vis);
+    await page.ctx.close();
+  }
+
   /* ======================================================================================= */
   group('If a decorative part breaks, the important parts keep working');
   {
@@ -273,6 +282,11 @@ try {
     await page.click('#langBtn'); await sleep(300);
     const ctaAr = await page.evaluate(() => decodeURIComponent(document.querySelector('.pf-end a[data-wa]').href));
     check('…and in Arabic for Arabic visitors', ctaAr.includes('الهوية التجارية'), ctaAr);
+    for (const id of ['zen', 'bf']) {
+      await page.evaluate((i) => document.getElementById(i).scrollIntoView({ block: 'center' }), id); await sleep(3000);
+      const ok = await page.evaluate((i) => { const b = document.getElementById(i); return b.classList.contains('in') && [...b.querySelectorAll('.pf-lv, .pf-sw, .pf-media')].every((el) => +getComputedStyle(el).opacity > .95); }, id);
+      check(`brand "${id}" finishes animating in and is fully visible`, ok);
+    }
     check('no errors on the portfolio', !page.errors.length, [...new Set(page.errors)].join(' | '));
     await page.ctx.close();
   }
