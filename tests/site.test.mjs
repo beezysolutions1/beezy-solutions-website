@@ -86,6 +86,21 @@ try {
   }
 
   /* ======================================================================================= */
+  group('Tiny screens stay tidy even with wider fonts (fonts differ between phones)');
+  {
+    const page = await newPage({ viewport: { width: 280, height: 653 }, isMobile: true, hasTouch: true });
+    for (const path of ['/', '/portfolio.html', '/privacy.html', '/terms.html']) for (const lang of ['en', 'ar']) {
+      await page.goto(BASE + path, { waitUntil: 'load' });
+      if (lang === 'ar') { await page.click('#langBtn'); await sleep(200); }
+      await page.addStyleTag({ content: '*{font-family:"DejaVu Sans",Verdana,sans-serif!important}' });
+      await sleep(150);
+      const ov = await page.evaluate(() => document.documentElement.scrollWidth - document.documentElement.clientWidth);
+      check(`no sideways scrolling with wide fonts (${path} 280px ${lang})`, ov <= 1, `page is ${ov}px too wide`);
+    }
+    await page.ctx.close();
+  }
+
+  /* ======================================================================================= */
   group('Phone: menu, language, theme, sections');
   {
     const page = await newPage({ ...devices['iPhone 13'] });

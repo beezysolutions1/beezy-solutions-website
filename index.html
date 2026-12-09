@@ -1007,7 +1007,7 @@ body{transition:background-color .4s ease,color .4s ease}
 .pf-teaser-logos img{position:absolute;inset:0;margin:auto;max-width:78%;max-height:58%;width:auto;height:auto;object-fit:contain}
 .pf-teaser-logos a:hover{transform:translateY(-4px);border-color:var(--lime);box-shadow:0 16px 34px -18px rgba(4,161,116,.75)}
 @media (max-width:1080px){.pf-teaser-logos{display:flex;overflow-x:auto;scroll-snap-type:x mandatory;scrollbar-width:none;padding-bottom:4px}.pf-teaser-logos::-webkit-scrollbar{display:none}.pf-teaser-logos li{flex:none;width:124px;scroll-snap-align:start}}
-@media (max-width:640px){.pf-teaser{grid-template-columns:1fr;padding:24px 20px}.pf-teaser .btn{grid-column:1;grid-row:auto;justify-self:start}}
+@media (max-width:640px){.pf-teaser{grid-template-columns:minmax(0,1fr);padding:24px 20px}.pf-teaser .btn{grid-column:1;grid-row:auto;justify-self:start;max-width:100%;white-space:normal;line-height:1.25}}
 </style>
 </head>
 <body>
