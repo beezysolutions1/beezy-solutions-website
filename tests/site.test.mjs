@@ -268,7 +268,7 @@ try {
     check('home page links to the portfolio', teaser >= 10, `${teaser} links`);
     await page.goto(BASE + '/portfolio.html');
     const brands = await page.evaluate(() => document.querySelectorAll('.pf-brand').length);
-    check('all 9 brand identities are on the portfolio', brands === 9, `${brands} found`);
+    check('all 10 brand identities are on the portfolio', brands === 10, `${brands} found`);
     await page.locator('.pf-media').first().tap(); await sleep(400);
     const opened = await page.evaluate(() => { const lb = document.getElementById('lightbox'); const i = lb.querySelector('img'); return !lb.hidden && !!i && !!i.getAttribute('src'); });
     check('tapping a mockup opens it larger', opened);
