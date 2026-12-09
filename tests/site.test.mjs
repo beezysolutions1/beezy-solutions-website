@@ -64,7 +64,7 @@ const scrollThrough = (page) => page.evaluate(async () => { for (let y = 0; y < 
 try {
   /* ======================================================================================= */
   group('Every page at every size: no errors, nothing missing, nothing sticking out');
-  const PAGES = ['/', '/privacy.html', '/terms.html', '/does-not-exist'];
+  const PAGES = ['/', '/portfolio.html', '/privacy.html', '/terms.html', '/does-not-exist'];
   const SIZES = [[280, 653, true], [390, 844, true], [844, 390, true], [768, 1024, true], [1280, 800, false], [1920, 1080, false]];
   for (const [w, h, touch] of SIZES) for (const lang of ['en', 'ar']) for (const theme of (w === 390 || w === 1280 ? ['dark', 'light'] : ['dark'])) {
     const page = await newPage({ viewport: { width: w, height: h }, isMobile: touch, hasTouch: touch }, { lang, theme });
@@ -232,8 +232,35 @@ try {
   }
 
   /* ======================================================================================= */
+  group('Portfolio page: viewer, colour copy, WhatsApp, links from the home page');
+  {
+    const page = await newPage({ ...devices['iPhone 13'] });
+    await page.goto(BASE + '/');
+    const teaser = await page.evaluate(() => [...document.querySelectorAll('a[href^="portfolio.html"]')].length);
+    check('home page links to the portfolio', teaser >= 10, `${teaser} links`);
+    await page.goto(BASE + '/portfolio.html');
+    const brands = await page.evaluate(() => document.querySelectorAll('.pf-brand').length);
+    check('all 9 brand identities are on the portfolio', brands === 9, `${brands} found`);
+    await page.locator('.pf-media').first().tap(); await sleep(400);
+    const opened = await page.evaluate(() => { const lb = document.getElementById('lightbox'); const i = lb.querySelector('img'); return !lb.hidden && !!i && !!i.getAttribute('src'); });
+    check('tapping a mockup opens it larger', opened);
+    await page.keyboard.press('Escape'); await sleep(200);
+    check('the image viewer closes again', await page.evaluate(() => document.getElementById('lightbox').hidden));
+    await page.locator('.pf-sw').first().tap(); await sleep(300);
+    const toast = await page.evaluate(() => document.getElementById('pfToast').textContent);
+    check('tapping a colour shows its code', /#[0-9A-F]{6}/i.test(toast), toast);
+    const cta = await page.evaluate(() => decodeURIComponent(document.querySelector('.pf-end a[data-wa]').href));
+    check('closing button opens WhatsApp about branding', cta.includes('wa.me/919037811776') && cta.includes('Branding & Identity'), cta);
+    await page.click('#langBtn'); await sleep(300);
+    const ctaAr = await page.evaluate(() => decodeURIComponent(document.querySelector('.pf-end a[data-wa]').href));
+    check('…and in Arabic for Arabic visitors', ctaAr.includes('الهوية التجارية'), ctaAr);
+    check('no errors on the portfolio', !page.errors.length, [...new Set(page.errors)].join(' | '));
+    await page.ctx.close();
+  }
+
+  /* ======================================================================================= */
   group('Accessibility (WCAG 2.2 AA: serious and critical problems)');
-  for (const theme of ['dark', 'light']) for (const lang of ['en', 'ar']) for (const path of ['/', '/privacy.html', '/terms.html', '/does-not-exist']) {
+  for (const theme of ['dark', 'light']) for (const lang of ['en', 'ar']) for (const path of ['/', '/portfolio.html', '/privacy.html', '/terms.html', '/does-not-exist']) {
     const page = await newPage({ viewport: { width: 1280, height: 900 }, reducedMotion: 'reduce' }, { lang, theme });
     await page.goto(BASE + path); await scrollThrough(page); await sleep(1200);
     await page.addScriptTag({ content: AXE });

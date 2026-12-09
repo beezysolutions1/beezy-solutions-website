@@ -14,7 +14,7 @@ import { fileURLToPath } from 'node:url';
 import vm from 'node:vm';
 
 const ROOT = join(dirname(fileURLToPath(import.meta.url)), '..');
-const PAGES = ['index.html', 'privacy.html', 'terms.html', '404.html'];
+const PAGES = ['index.html', 'portfolio.html', 'privacy.html', 'terms.html', '404.html'];
 const WHATSAPP = '919037811776';
 const MAX_IMAGE_KB = 600;   // a single image bigger than this slows phones down badly
 const MAX_PAGE_KB = 400;    // the HTML of one page
@@ -146,7 +146,7 @@ for (const page of PAGES) {
 }
 
 /* ---- site-wide files ---- */
-for (const f of ['favicon.ico', 'favicon.svg', 'apple-touch-icon.png', 'icon-192.png', 'icon-512.png', 'site.webmanifest', 'og-image.png', 'robots.txt', 'sitemap.xml']) {
+for (const f of ['favicon.ico', 'favicon.svg', 'apple-touch-icon.png', 'icon-192.png', 'icon-512.png', 'site.webmanifest', 'og-image.png', 'og-portfolio.jpg', 'robots.txt', 'sitemap.xml']) {
   if (!existsSync(join(ROOT, f))) fail(f, 'file is missing');
 }
 try { JSON.parse(read('site.webmanifest')); } catch (e) { fail('site.webmanifest', `not valid JSON: ${e.message}`); }

@@ -44,7 +44,7 @@ await step('home page', async () => {
   }
 });
 
-for (const path of ['/privacy.html', '/terms.html', '/sitemap.xml', '/robots.txt', '/og-image.png', '/favicon.ico', '/favicon.svg', '/site.webmanifest']) {
+for (const path of ['/portfolio.html', '/privacy.html', '/terms.html', '/sitemap.xml', '/robots.txt', '/og-image.png', '/favicon.ico', '/favicon.svg', '/site.webmanifest']) {
   await step(path, async () => {
     const r = await get(SITE + path);
     if (r.status === 200) ok(`${path} is up`); else bad(`${path} returned ${r.status} (expected 200)`);
