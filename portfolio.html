@@ -729,34 +729,6 @@ body{transition:background-color .4s ease,color .4s ease}
 .pf-index img{position:absolute;inset:0;margin:auto;max-width:78%;max-height:58%;width:auto;height:auto;object-fit:contain}
 .pf-index a:hover{transform:translateY(-4px);border-color:var(--lime);box-shadow:0 16px 34px -18px rgba(4,161,116,.75)}
 
-/* one brand */
-.pf-brand{display:grid;grid-template-columns:minmax(0,1.35fr) minmax(0,1fr);gap:26px clamp(30px,4.5vw,64px);align-items:center;padding:clamp(64px,8vw,110px) 0;border-top:1px solid var(--line);scroll-margin-top:60px}
-.pf-index+.pf-brand{border-top:0;padding-top:clamp(50px,6vw,80px)}
-.pf-media{grid-column:1;grid-row:1}.pf-text{grid-column:2;grid-row:1}.pf-lvs{grid-row:2}
-.pf-brand.flip{grid-template-columns:minmax(0,1fr) minmax(0,1.35fr)}
-.pf-brand.flip .pf-media{grid-column:2}.pf-brand.flip .pf-text{grid-column:1}
-.pf-media{position:relative;display:block;width:100%;aspect-ratio:7/5;border:0;padding:0;border-radius:26px;overflow:hidden;background:var(--card-solid);cursor:zoom-in;box-shadow:0 30px 80px -42px rgba(0,0,0,.9)}
-.pf-media img{width:100%;height:100%;object-fit:cover;transform:scale(1.02);transition:transform 1.2s var(--ease)}
-.pf-media::after{content:"";position:absolute;inset:0;border-radius:inherit;box-shadow:inset 0 0 0 1px rgba(255,255,255,.08);pointer-events:none}
-.pf-kind{display:flex;align-items:center;gap:12px;font-family:var(--f-label);font-weight:600;font-size:.82rem;letter-spacing:.22em;text-transform:uppercase;color:var(--lime)}
-.pf-n{display:inline-grid;place-items:center;min-width:40px;height:26px;padding:0 9px;border-radius:999px;border:1px solid rgba(44,199,149,.45);letter-spacing:.08em}
-.pf-text h3{margin-top:18px;font-size:clamp(2rem,3.6vw,3.2rem);font-weight:500;letter-spacing:-.04em}
-.pf-story{margin-top:16px;color:var(--text2);font-size:1.04rem;line-height:1.7;max-width:46ch}
-.pf-pal{margin-top:26px}
-.pf-pal-l{display:block;margin-bottom:10px;font-family:var(--f-label);font-weight:600;font-size:.74rem;letter-spacing:.22em;text-transform:uppercase;color:var(--muted)}
-.pf-sws{display:flex;flex-wrap:wrap;gap:8px}
-.pf-sw{display:inline-flex;align-items:center;gap:9px;min-height:40px;padding:6px 14px 6px 6px;border-radius:999px;border:1px solid var(--line);background:var(--card);color:var(--text2);font-size:.86rem;font-variant-numeric:tabular-nums;cursor:copy;transition:border-color .3s,color .3s,transform .3s var(--ease)}
-[dir="rtl"] .pf-sw{padding:6px 6px 6px 14px}
-.pf-sw i{width:26px;height:26px;border-radius:50%;box-shadow:inset 0 0 0 1px rgba(128,128,128,.4)}
-.pf-sw:hover{border-color:var(--lime)}
-.pf-sw.done{border-color:var(--lime);color:var(--lime)}
-.pf-lvs{grid-column:1/-1;display:grid;grid-template-columns:repeat(var(--n),minmax(0,1fr));gap:12px}
-.pf-lv{position:relative;display:grid;place-items:center;aspect-ratio:16/9;border-radius:18px;background:var(--tb);border:1px solid var(--line);overflow:hidden;transition:transform .5s var(--ease),box-shadow .5s}
-.pf-lv.dk{border-color:rgba(255,255,255,.07)}
-.pf-lv img{position:absolute;inset:0;margin:auto;max-width:72%;max-height:54%;width:auto;height:auto;object-fit:contain;transition:transform .6s var(--ease)}
-.pf-lv figcaption{position:absolute;inset-inline-start:14px;bottom:10px;font-size:.72rem;font-weight:600;letter-spacing:.03em}
-.pf-lv.lt figcaption{color:#111}
-.pf-lv.dk figcaption{color:#fff}
 
 /* posters */
 .pf-posters{margin-top:44px;display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:14px}
@@ -800,12 +772,6 @@ html.lb-open{overflow:hidden}
   .pf-index li{flex:none;width:132px;scroll-snap-align:start}
 }
 @media (max-width:900px){
-  .pf-brand,.pf-brand.flip{grid-template-columns:1fr}
-  .pf-media,.pf-brand.flip .pf-media,.pf-text,.pf-brand.flip .pf-text,.pf-lvs{grid-column:1;grid-row:auto}
-  .pf-media{aspect-ratio:4/3;border-radius:20px}
-  .pf-lvs{display:flex;overflow-x:auto;scroll-snap-type:x mandatory;margin-inline:calc(var(--gut)*-1);padding:4px var(--gut) 10px;scrollbar-width:none}
-  .pf-lvs::-webkit-scrollbar{display:none}
-  .pf-lv{flex:none;width:70%;max-width:340px;scroll-snap-align:start}
 }
 @media (max-width:900px){.pf-posters{grid-template-columns:repeat(3,minmax(0,1fr))}}
 @media (max-width:640px){
@@ -868,40 +834,9 @@ html.lb-open{overflow:hidden}
    The page script writes --p (0 → 1) on each moving part as it travels up the screen, smoothed
    a little so it glides. Every effect below is a function of that one number, so it plays as you
    scroll down and rewinds as you scroll back up. Without the script --p stays 1: all is shown. */
-.pf-media,.pf-text,.pf-lvs,.pf-poster,.pf-grid{--p:1}
-.pf-mi{position:absolute;inset:-8% 0;display:block;transform:translate3d(0,var(--py,0px),0);will-change:transform}
-.pf-text{position:relative;isolation:isolate}
-.pf-big{position:absolute;z-index:-1;top:-.42em;inset-inline-end:-.04em;font-family:var(--f-display);font-weight:600;font-size:clamp(7rem,15vw,13rem);line-height:1;letter-spacing:-.06em;color:transparent;-webkit-text-stroke:1px rgba(44,199,149,.2);pointer-events:none;user-select:none;opacity:var(--p);transform:translate3d(0,var(--pt,0px),0)}
-:root[data-theme="light"] .pf-big{-webkit-text-stroke-color:rgba(4,120,87,.22)}
 
-/* mockup: a curtain opens across it while the photo settles from a zoom */
-.pf-media{clip-path:inset(0 calc((1 - var(--p)) * 100%) 0 0 round 26px)}
-.pf-brand.flip .pf-media{clip-path:inset(0 0 0 calc((1 - var(--p)) * 100%) round 26px)}
-[dir="rtl"] .pf-media{clip-path:inset(0 0 0 calc((1 - var(--p)) * 100%) round 26px)}
-[dir="rtl"] .pf-brand.flip .pf-media{clip-path:inset(0 calc((1 - var(--p)) * 100%) 0 0 round 26px)}
-.pf-media img{width:100%;height:100%;object-fit:cover;transform:scale(calc(1.02 + (1 - var(--p)) * .3));scale:1;transition:scale .9s var(--ease)}
-.pf-media:hover img{scale:1.05}
 
-/* story: label, name (word by word), text and palette rise one after another */
-.pf-text>.pf-kind,.pf-text>.pf-story,.pf-text>.pf-pal{--l:clamp(0,(var(--p) - var(--i,0) * .16) / .45,1);opacity:var(--l);transform:translate3d(0,calc((1 - var(--l)) * 46px),0)}
-.pf-text h3 .w{display:inline-block;overflow:hidden;vertical-align:bottom;padding-bottom:.08em;margin-bottom:-.08em}
-.pf-text h3 .w>span{display:inline-block;--l:clamp(0,(var(--p) - .12 - var(--k) * .07) / .4,1);transform:translate3d(0,calc((1 - var(--l)) * 110%),0)}
-.pf-sw{--l:clamp(0,(var(--p) - .55 - var(--j) * .07) / .3,1);opacity:var(--l);transform:scale(calc(.55 + var(--l) * .45))}
-.pf-sw:hover{transform:scale(calc(.55 + var(--l) * .45))}
 
-/* logo versions: each tile folds up, its colour paints across, then the logo lands */
-.pf-lv{--l:clamp(0,(var(--p) - var(--i) * .13) / .48,1);opacity:clamp(0,var(--l) * 1.6,1);transform:perspective(900px) translate3d(0,calc((1 - var(--l)) * 80px),0) rotateX(calc((1 - var(--l)) * -38deg + var(--rx,0deg))) rotateY(var(--ry,0deg));transform-origin:50% 100%;translate:0 0;transition:translate .35s var(--ease),box-shadow .5s}
-.pf-lv::before{content:"";position:absolute;inset:0;z-index:0;background:var(--card-solid);transform-origin:100% 50%;transform:scaleX(calc(1 - clamp(0,(var(--l) - .35) / .45,1)));pointer-events:none}
-[dir="rtl"] .pf-lv::before{transform-origin:0 50%}
-.pf-lv img{z-index:1;--m:clamp(0,(var(--l) - .62) / .38,1);opacity:var(--m);transform:scale(calc(.78 + var(--m) * .22));scale:1;transition:scale .5s var(--ease)}
-.pf-lv figcaption{position:absolute;z-index:1;opacity:clamp(0,(var(--l) - .7) / .3,1)}
-.pf-lv::after{content:"";position:absolute;inset:0;z-index:2;pointer-events:none;opacity:0;transition:opacity .4s;background:radial-gradient(220px 160px at var(--gx,50%) var(--gy,0%),rgba(255,255,255,.32),transparent 70%)}
-.pf-lv:hover,.pf-lv.lit{translate:0 -6px;box-shadow:0 26px 50px -24px rgba(0,0,0,.75)}
-.pf-lv:hover img,.pf-lv.lit img{scale:1.06}
-.pf-lv:hover::after{opacity:1}
-.pf-lv.lit::after{opacity:1;animation:pfSweep 1.6s var(--ease)}
-@keyframes pfSweep{from{--gx:-20%}to{--gx:120%}}
-@property --gx{syntax:'<percentage>';inherits:true;initial-value:50%}
 
 /* posters and grids: each rises, straightens and unveils as it scrolls up */
 .pf-poster,.pf-grid{opacity:clamp(0,var(--p) * 1.8,1);transform:perspective(1000px) translate3d(0,calc((1 - var(--p)) * 90px),0) scale(calc(.9 + var(--p) * .1)) rotate(calc((1 - var(--p)) * 2.5deg)) rotateX(var(--rx,0deg)) rotateY(var(--ry,0deg));clip-path:inset(calc((1 - var(--p)) * 35%) 0 0 0 round 18px);translate:0 0;transition:translate .35s var(--ease),box-shadow .5s}
@@ -927,17 +862,13 @@ html.js .pf-index.pre li{opacity:0;transform:translateY(18px) scale(.9)}
 @keyframes pfShine{from{background-position:100% 0}to{background-position:0 0}}
 
 @media (max-width:900px){
-  .pf-media,.pf-brand.flip .pf-media,[dir="rtl"] .pf-media,[dir="rtl"] .pf-brand.flip .pf-media{clip-path:inset(calc((1 - var(--p)) * 100%) 0 0 0 round 20px)}
-  .pf-big{font-size:clamp(6rem,30vw,9rem);top:-.3em}
 }
 /* reduced motion (often switched on by battery saver): the script leaves --p at 1, so nothing moves */
 @media (prefers-reduced-motion:reduce){
   .pf-index a,.pf-hero h1,.pf-hero .pf-lede,.pf-hero .pf-facts,.pf-hero .pf-tabs,.pf-hero h1 span{animation:none}
   .pf-hero h1 span{color:var(--lime);background:none}
   html.js .pf-index.pre li{transform:none}
-  .pf-lv.lit::after{animation:none}
 }
-@media print{.pf-media,.pf-text,.pf-lvs,.pf-poster,.pf-grid{--p:1!important}}
 
 /* mixed grid: a few posters take a double-size slot, the rest pack around them */
 .pf-posters{grid-auto-flow:row dense}
@@ -964,6 +895,104 @@ html.js .pf-index.pre li{opacity:0;transform:translateY(18px) scale(.9)}
 .pf-facts.go li>span{opacity:1;transform:none}
 html:not(.js) .pf-facts li>span{opacity:1;transform:none}
 @media (prefers-reduced-motion:reduce){.pf-facts li>span{opacity:1;transform:none;transition:none}.pf-facts li::after{transform:scaleX(1);transition:none}}
+
+.pf-poster,.pf-grid{--p:1}
+@media print{.pf-poster,.pf-grid{--p:1!important}}
+
+/* ================= brand identities =================
+   Base: a plain two-column layout, everything visible (no script, reduced motion, short screens).
+   html.pin (set by the page script): each brand becomes a tall scroll track with a stage that
+   stays on screen; the script writes --t (0 → 1, how far through the track you are), and every
+   movement below is worked out from it, so it plays scrolling down and rewinds scrolling up. */
+.pf-brand{position:relative;border-top:1px solid var(--line);scroll-margin-top:0}
+.pf-index+.pf-brand{border-top:0}
+.pf-stage{position:relative;isolation:isolate;display:grid;grid-template-columns:minmax(0,1.3fr) minmax(0,1fr);gap:clamp(30px,4.5vw,64px);align-items:center;padding:clamp(60px,8vw,100px) 0}
+.pf-brand.flip .pf-stage{grid-template-columns:minmax(0,1fr) minmax(0,1.3fr)}
+.pf-brand.flip .pf-media{order:2}
+.pf-media{position:relative;display:block;width:100%;aspect-ratio:7/5;border:0;padding:0;border-radius:26px;overflow:hidden;background:var(--card-solid);cursor:zoom-in;box-shadow:0 40px 90px -50px rgba(0,0,0,.95)}
+.pf-media::after{content:"";position:absolute;inset:0;border-radius:inherit;box-shadow:inset 0 0 0 1px rgba(255,255,255,.08);pointer-events:none}
+.pf-mi{position:absolute;inset:0;display:block}
+.pf-media img{width:100%;height:100%;object-fit:cover;scale:1;transition:scale .9s var(--ease)}
+.pf-media:hover img{scale:1.04}
+.pf-kind{font-family:var(--f-label);font-weight:600;font-size:.82rem;letter-spacing:.22em;text-transform:uppercase;color:var(--lime)}
+.pf-side h3{margin-top:14px;font-size:clamp(2.1rem,3.8vw,3.4rem);font-weight:500;letter-spacing:-.045em;line-height:1.02}
+.pf-side h3 .w{display:inline-block;overflow:hidden;vertical-align:bottom;padding-bottom:.1em;margin-bottom:-.1em}
+.pf-side h3 .w>span{display:inline-block}
+.pf-swap{margin-top:20px}
+.pf-b{margin-top:30px}
+.pf-story{color:var(--text2);font-size:1.04rem;line-height:1.7;max-width:46ch}
+.pf-pal{margin-top:24px}
+.pf-pal-l{display:block;margin-bottom:10px;font-family:var(--f-label);font-weight:600;font-size:.74rem;letter-spacing:.22em;text-transform:uppercase;color:var(--muted)}
+.pf-sws{display:flex;flex-wrap:wrap;gap:8px}
+.pf-sw{display:inline-flex;align-items:center;gap:9px;min-height:40px;padding:6px 14px 6px 6px;border-radius:999px;border:1px solid var(--line);background:var(--card);color:var(--text2);font-size:.86rem;font-variant-numeric:tabular-nums;cursor:copy;transition:border-color .3s,color .3s}
+[dir="rtl"] .pf-sw{padding:6px 6px 6px 14px}
+.pf-sw i{width:26px;height:26px;border-radius:50%;box-shadow:inset 0 0 0 1px rgba(128,128,128,.4)}
+.pf-sw:hover{border-color:var(--lime)}
+.pf-sw.done{border-color:var(--lime);color:var(--lime)}
+.pf-lvs{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}
+.pf-lvs[style*="--n:3"] .pf-lv:last-child{grid-column:1/-1;aspect-ratio:auto;height:100%;min-height:96px}
+.pf-lv{position:relative;display:grid;place-items:center;aspect-ratio:16/9;margin:0;border-radius:18px;background:var(--tb);border:1px solid var(--line);overflow:hidden;translate:0 0;transition:translate .4s var(--ease),box-shadow .5s}
+.pf-lv.dk{border-color:rgba(255,255,255,.07)}
+.pf-lv img{position:absolute;inset:0;z-index:1;margin:auto;max-width:70%;max-height:52%;width:auto;height:auto;object-fit:contain;scale:1;transition:scale .5s var(--ease)}
+.pf-lv figcaption{position:absolute;z-index:1;inset-inline-start:14px;bottom:10px;font-size:.72rem;font-weight:600;letter-spacing:.03em}
+.pf-lv.lt figcaption{color:#111}
+.pf-lv.dk figcaption{color:#fff}
+.pf-lv::after{content:"";position:absolute;inset:0;z-index:2;pointer-events:none;opacity:0;transition:opacity .4s;background:radial-gradient(220px 160px at var(--gx,50%) var(--gy,0%),rgba(255,255,255,.3),transparent 70%)}
+.pf-lv:hover,.pf-lv.lit{translate:0 -6px;box-shadow:0 26px 50px -24px rgba(0,0,0,.75)}
+.pf-lv:hover img,.pf-lv.lit img{scale:1.06}
+.pf-lv:hover::after,.pf-lv.lit::after{opacity:1}
+@media (max-width:900px){
+  .pf-stage,.pf-brand.flip .pf-stage{grid-template-columns:1fr;gap:26px}
+  .pf-brand.flip .pf-media{order:0}
+  .pf-media{aspect-ratio:4/3;border-radius:20px}
+}
+
+/* ---------- pinned, scroll-driven version ---------- */
+html.pin .pf-brand{--t:0;height:250vh;height:250svh;
+  --m:clamp(0,var(--t) / .26,1);--e:calc(var(--m) * var(--m) * (3 - 2 * var(--m)));
+  --n:clamp(0,(var(--t) - .1) / .16,1);
+  --ai:clamp(0,(var(--t) - .18) / .12,1);--ao:clamp(0,(var(--t) - .6) / .08,1);
+  --bi:clamp(0,(var(--t) - .66) / .28,1)}
+html.pin .pf-stage{position:sticky;top:0;height:100vh;height:100svh;padding:calc(76px + 2vh) 0 3vh;align-items:center}
+/* the brand's own colour lights the stage while it is pinned */
+html.pin .pf-stage::before{content:"";position:absolute;z-index:-1;inset:0 -30vw;pointer-events:none;background:radial-gradient(42% 58% at 30% 55%,color-mix(in srgb,var(--accent) 30%,transparent),transparent 72%);opacity:calc(var(--e) * (1 - var(--bi) * .5))}
+html.pin .pf-brand.flip .pf-stage::before{background:radial-gradient(42% 58% at 70% 55%,color-mix(in srgb,var(--accent) 30%,transparent),transparent 72%)}
+/* mockup: starts as a smaller card in the middle, grows into place, the photo slowly settles */
+html.pin .pf-media{max-height:72svh;justify-self:center;transform:translate3d(calc(var(--mx,0px) * (1 - var(--e))),calc((1 - var(--e)) * 4vh),0) scale(calc(.6 + .4 * var(--e)));will-change:transform}
+html.pin .pf-media::before{content:"";position:absolute;inset:0;z-index:1;background:#000;opacity:calc((1 - var(--e)) * .45);pointer-events:none}
+html.pin .pf-media img{transform:scale(calc(1.2 - .18 * var(--t)))}
+/* name: words rise out of a mask, one after another */
+html.pin .pf-kind{opacity:var(--n);transform:translate3d(0,calc((1 - var(--n)) * 20px),0)}
+html.pin .pf-side h3 .w>span{--l:clamp(0,(var(--t) - .12 - var(--k) * .035) / .14,1);transform:translate3d(0,calc((1 - var(--l)) * 115%),0)}
+/* story and palette, then the logo versions take their place in the same spot */
+html.pin .pf-swap{display:grid}
+html.pin .pf-a,html.pin .pf-b{grid-area:1/1;margin:0}
+html.pin .pf-a{opacity:calc(var(--ai) * (1 - var(--ao)));transform:translate3d(0,calc((1 - var(--ai)) * 34px - var(--ao) * 34px),0)}
+html.pin .pf-sw{--l:clamp(0,(var(--ai) - var(--j) * .15) / .6,1);transform:scale(calc(.6 + .4 * var(--l)));opacity:var(--l)}
+html.pin .pf-b{opacity:clamp(0,var(--bi) * 4,1);pointer-events:none}
+html.pin .pf-brand.at-b .pf-b{pointer-events:auto}
+html.pin .pf-brand.at-b .pf-a{pointer-events:none}
+html.pin .pf-b .pf-pal-l{transform:translate3d(0,calc((1 - clamp(0,var(--bi) * 3,1)) * 16px),0)}
+html.pin .pf-lv{--l:clamp(0,(var(--bi) - var(--i) * .16) / .45,1);opacity:clamp(0,var(--l) * 2.5,1);clip-path:inset(calc((1 - var(--l)) * 100%) 0 0 0 round 18px);transform:perspective(900px) translate3d(0,calc((1 - var(--l)) * 40px),0) rotateX(var(--rx,0deg)) rotateY(var(--ry,0deg)) scale(calc(.94 + .06 * var(--l)))}
+html.pin .pf-lv img{opacity:clamp(0,(var(--l) - .45) / .4,1);transform:translate3d(0,calc((1 - clamp(0,(var(--l) - .45) / .55,1)) * 18px),0) scale(calc(.86 + .14 * clamp(0,(var(--l) - .45) / .55,1)))}
+html.pin .pf-lv figcaption{opacity:clamp(0,(var(--l) - .7) / .3,1)}
+/* a slim progress line along the stage shows where you are in this brand */
+html.pin .pf-stage::after{content:"";position:absolute;left:0;right:0;bottom:2vh;height:2px;border-radius:2px;background:linear-gradient(90deg,var(--accent),var(--lime));transform-origin:0 50%;transform:scaleX(var(--t));opacity:.7}
+html.pin [dir="rtl"] .pf-stage::after{transform-origin:100% 50%}
+@media (max-width:900px){
+  html.pin .pf-lv{clip-path:inset(calc((1 - var(--l)) * 100%) 0 0 0 round 14px)}
+  html.pin .pf-brand{height:230vh;height:230svh}
+  html.pin .pf-stage{grid-template-rows:auto auto;align-content:center;gap:18px;padding:calc(64px + 2vh) 0 3vh}
+  html.pin .pf-media{width:100%;height:36svh;aspect-ratio:auto;max-height:none}
+  html.pin .pf-side h3{font-size:clamp(1.8rem,8vw,2.4rem)}
+  html.pin .pf-swap{margin-top:12px}
+  html.pin .pf-story{font-size:.98rem;line-height:1.6}
+  html.pin .pf-pal{margin-top:14px}
+  html.pin .pf-lvs{gap:8px}
+  html.pin .pf-lv{border-radius:14px}
+  html.pin .pf-stage::before{background:radial-gradient(70% 40% at 50% 30%,color-mix(in srgb,var(--accent) 30%,transparent),transparent 72%)}
+}
+.pf-ids{overflow-x:clip}
 
 </style>
 </head>
@@ -1009,105 +1038,195 @@ html:not(.js) .pf-facts li>span{opacity:1;transform:none}
       </div>
       <ul class="pf-index" aria-label="Jump to a brand" data-reveal><li style="--i:0"><a href="#zahrah" style="--tb:#141816"><img src="assets/portfolio/lv-zahrah_2.webp" alt="Zahrah Holidays" loading="lazy" decoding="async"></a></li><li style="--i:1"><a href="#emirance" style="--tb:#141816"><img src="assets/portfolio/lv-emirance_2.webp" alt="Emirance" loading="lazy" decoding="async"></a></li><li style="--i:2"><a href="#jj" style="--tb:#141816"><img src="assets/portfolio/lv-jj_2.webp" alt="JJ Packers &amp; Movers" loading="lazy" decoding="async"></a></li><li style="--i:3"><a href="#afiya" style="--tb:#141816"><img src="assets/portfolio/lv-afiya_2.webp" alt="Afiya" loading="lazy" decoding="async"></a></li><li style="--i:4"><a href="#kadij" style="--tb:#141816"><img src="assets/portfolio/lv-kadij_2.webp" alt="Kadij" loading="lazy" decoding="async"></a></li><li style="--i:5"><a href="#zen" style="--tb:#141816"><img src="assets/portfolio/lv-zen_2.webp" alt="Zen Ayurvedic Spa" loading="lazy" decoding="async"></a></li><li style="--i:6"><a href="#riya" style="--tb:#141816"><img src="assets/portfolio/lv-riya_2.webp" alt="Riya Builders" loading="lazy" decoding="async"></a></li><li style="--i:7"><a href="#galaxy" style="--tb:#141816"><img src="assets/portfolio/lv-galaxy_2.webp" alt="Galaxy Bakes" loading="lazy" decoding="async"></a></li><li style="--i:8"><a href="#yeu" style="--tb:#141816"><img src="assets/portfolio/lv-yeu_2.webp" alt="Yêu Cà Phê" loading="lazy" decoding="async"></a></li><li style="--i:9"><a href="#bf" style="--tb:#64758A"><img src="assets/portfolio/lv-bf_2.webp" alt="Behind the Founder" loading="lazy" decoding="async"></a></li></ul>
       
-    <article class="pf-brand" id="zahrah" aria-labelledby="zahrah-t">
-      <button type="button" class="pf-media" data-group="brands" data-full="assets/portfolio/zahrah-1400.webp" aria-label="View Zahrah Holidays larger" data-ar-label="عرض Zahrah Holidays بحجم أكبر"><span class="pf-mi"><img src="assets/portfolio/zahrah-1400.webp" srcset="assets/portfolio/zahrah-760.webp 760w, assets/portfolio/zahrah-1400.webp 1400w" sizes="(max-width:900px) 100vw, 58vw" alt="Zahrah Holidays brand identity mockup" width="1400" height="950" style="object-position:50% 50%" loading="eager" fetchpriority="high" decoding="async"></span></button>
-      <div class="pf-text">
-        <p class="pf-kind" style="--i:0"><span data-ar="السفر">Travel</span></p>
-        <h3 id="zahrah-t" style="--i:1"><span class="w"><span style="--k:0">Zahrah</span></span> <span class="w"><span style="--k:1">Holidays</span></span></h3>
-        <p class="pf-story" style="--i:2" data-ar="هوية مبنية حول دبوس موقع مجرّد يرمز إلى الوجهات والسفر. يستقر حرف Z بداخله مع طائرة صغيرة ترمز إلى الحركة والاستكشاف، ويمنح التدرّج الأزرق هدوء السماء والمحيط، والثقة التي تحتاجها علامة سفر.">Built around an abstract location pin for destinations and travel. The letter Z sits inside it, with a small airplane for movement and exploration. The blue gradient brings the calm of sky and ocean, and the trust a travel brand needs.</p>
-        <div class="pf-pal" style="--i:3"><span class="pf-pal-l" data-ar="لوحة الألوان">Colour palette</span><div class="pf-sws"><button type="button" class="pf-sw" style="--j:0" data-hex="#0C9CCC" aria-label="Copy colour #0C9CCC" data-ar-label="نسخ اللون #0C9CCC"><i style="background:#0C9CCC"></i><span dir="ltr">#0C9CCC</span></button><button type="button" class="pf-sw" style="--j:1" data-hex="#24549C" aria-label="Copy colour #24549C" data-ar-label="نسخ اللون #24549C"><i style="background:#24549C"></i><span dir="ltr">#24549C</span></button><button type="button" class="pf-sw" style="--j:2" data-hex="#242424" aria-label="Copy colour #242424" data-ar-label="نسخ اللون #242424"><i style="background:#242424"></i><span dir="ltr">#242424</span></button></div></div>
+    <article class="pf-brand" id="zahrah" aria-labelledby="zahrah-t" style="--accent:#0C9CCC;--wn:2">
+      <div class="pf-stage">
+        <button type="button" class="pf-media" data-group="brands" data-full="assets/portfolio/zahrah-1400.webp" aria-label="View Zahrah Holidays larger" data-ar-label="عرض Zahrah Holidays بحجم أكبر"><span class="pf-mi"><img src="assets/portfolio/zahrah-1400.webp" srcset="assets/portfolio/zahrah-760.webp 760w, assets/portfolio/zahrah-1400.webp 1400w" sizes="(max-width:900px) 100vw, 58vw" alt="Zahrah Holidays brand identity mockup" width="1400" height="950" style="object-position:50% 50%" loading="eager" fetchpriority="high" decoding="async"></span></button>
+        <div class="pf-side">
+          <p class="pf-kind"><span data-ar="السفر">Travel</span></p>
+          <h3 id="zahrah-t"><span class="w"><span style="--k:0">Zahrah</span></span> <span class="w"><span style="--k:1">Holidays</span></span></h3>
+          <div class="pf-swap">
+            <div class="pf-a">
+              <p class="pf-story" data-ar="هوية مبنية حول دبوس موقع مجرّد يرمز إلى الوجهات والسفر. يستقر حرف Z بداخله مع طائرة صغيرة ترمز إلى الحركة والاستكشاف، ويمنح التدرّج الأزرق هدوء السماء والمحيط، والثقة التي تحتاجها علامة سفر.">Built around an abstract location pin for destinations and travel. The letter Z sits inside it, with a small airplane for movement and exploration. The blue gradient brings the calm of sky and ocean, and the trust a travel brand needs.</p>
+              <div class="pf-pal"><span class="pf-pal-l" data-ar="لوحة الألوان">Colour palette</span><div class="pf-sws"><button type="button" class="pf-sw" style="--j:0" data-hex="#0C9CCC" aria-label="Copy colour #0C9CCC" data-ar-label="نسخ اللون #0C9CCC"><i style="background:#0C9CCC"></i><span dir="ltr">#0C9CCC</span></button><button type="button" class="pf-sw" style="--j:1" data-hex="#24549C" aria-label="Copy colour #24549C" data-ar-label="نسخ اللون #24549C"><i style="background:#24549C"></i><span dir="ltr">#24549C</span></button><button type="button" class="pf-sw" style="--j:2" data-hex="#242424" aria-label="Copy colour #242424" data-ar-label="نسخ اللون #242424"><i style="background:#242424"></i><span dir="ltr">#242424</span></button></div></div>
+            </div>
+            <div class="pf-b">
+              <span class="pf-pal-l" data-ar="نسخ الشعار">Logo versions</span>
+              <div class="pf-lvs" style="--n:4"><figure class="pf-lv lt" style="--tb:#FFFFFF;--i:0"><img src="assets/portfolio/lv-zahrah_0.webp" alt="Zahrah Holidays logo, primary version" width="900" height="217" loading="lazy" decoding="async"><figcaption data-ar="الأساسي">Primary</figcaption></figure><figure class="pf-lv dk" style="--tb:#24549C;--i:1"><img src="assets/portfolio/lv-zahrah_1.webp" alt="Zahrah Holidays logo, reverse version" width="900" height="217" loading="lazy" decoding="async"><figcaption data-ar="المعكوس">Reverse</figcaption></figure><figure class="pf-lv dk" style="--tb:#141816;--i:2"><img src="assets/portfolio/lv-zahrah_2.webp" alt="Zahrah Holidays logo, on dark version" width="900" height="217" loading="lazy" decoding="async"><figcaption data-ar="على خلفية داكنة">On dark</figcaption></figure><figure class="pf-lv lt" style="--tb:#E8F1F9;--i:3"><img src="assets/portfolio/lv-zahrah_3.webp" alt="Zahrah Holidays logo, brand colour version" width="900" height="217" loading="lazy" decoding="async"><figcaption data-ar="بلون العلامة">Brand colour</figcaption></figure></div>
+            </div>
+          </div>
+        </div>
       </div>
-      <div class="pf-lvs" style="--n:4"><figure class="pf-lv lt" style="--tb:#FFFFFF;--i:0"><img src="assets/portfolio/lv-zahrah_0.webp" alt="Zahrah Holidays logo, primary version" width="900" height="217" loading="lazy" decoding="async"><figcaption data-ar="الأساسي">Primary</figcaption></figure><figure class="pf-lv dk" style="--tb:#24549C;--i:1"><img src="assets/portfolio/lv-zahrah_1.webp" alt="Zahrah Holidays logo, reverse version" width="900" height="217" loading="lazy" decoding="async"><figcaption data-ar="المعكوس">Reverse</figcaption></figure><figure class="pf-lv dk" style="--tb:#141816;--i:2"><img src="assets/portfolio/lv-zahrah_2.webp" alt="Zahrah Holidays logo, on dark version" width="900" height="217" loading="lazy" decoding="async"><figcaption data-ar="على خلفية داكنة">On dark</figcaption></figure><figure class="pf-lv lt" style="--tb:#E8F1F9;--i:3"><img src="assets/portfolio/lv-zahrah_3.webp" alt="Zahrah Holidays logo, brand colour version" width="900" height="217" loading="lazy" decoding="async"><figcaption data-ar="بلون العلامة">Brand colour</figcaption></figure></div>
     </article>
-    <article class="pf-brand flip" id="emirance" aria-labelledby="emirance-t">
-      <button type="button" class="pf-media" data-group="brands" data-full="assets/portfolio/emirance-1400.webp" aria-label="View Emirance larger" data-ar-label="عرض Emirance بحجم أكبر"><span class="pf-mi"><img src="assets/portfolio/emirance-1400.webp" srcset="assets/portfolio/emirance-760.webp 760w, assets/portfolio/emirance-1400.webp 1400w" sizes="(max-width:900px) 100vw, 58vw" alt="Emirance brand identity mockup" width="1400" height="1000" style="object-position:50% 55%" loading="lazy" decoding="async"></span></button>
-      <div class="pf-text">
-        <p class="pf-kind" style="--i:0"><span data-ar="بيوت العطلات">Holiday homes</span></p>
-        <h3 id="emirance-t" style="--i:1"><span class="w"><span style="--k:0">Emirance</span></span></h3>
-        <p class="pf-story" style="--i:2" data-ar="علامة حرفية: حرف e الصغير مدمج مع سهم وموقع. يرمز السهم إلى الحركة والتقدّم والاتجاه الصحيح، ويرمز الموقع إلى المكان والعقار.">A lettermark: the small letter e, combined with an arrow and a location. The arrow stands for movement, progress and the right direction. The location stands for place and property.</p>
-        <div class="pf-pal" style="--i:3"><span class="pf-pal-l" data-ar="لوحة الألوان">Colour palette</span><div class="pf-sws"><button type="button" class="pf-sw" style="--j:0" data-hex="#003466" aria-label="Copy colour #003466" data-ar-label="نسخ اللون #003466"><i style="background:#003466"></i><span dir="ltr">#003466</span></button><button type="button" class="pf-sw" style="--j:1" data-hex="#FFFFFF" aria-label="Copy colour #FFFFFF" data-ar-label="نسخ اللون #FFFFFF"><i style="background:#FFFFFF"></i><span dir="ltr">#FFFFFF</span></button></div></div>
+    <article class="pf-brand flip" id="emirance" aria-labelledby="emirance-t" style="--accent:#003466;--wn:1">
+      <div class="pf-stage">
+        <button type="button" class="pf-media" data-group="brands" data-full="assets/portfolio/emirance-1400.webp" aria-label="View Emirance larger" data-ar-label="عرض Emirance بحجم أكبر"><span class="pf-mi"><img src="assets/portfolio/emirance-1400.webp" srcset="assets/portfolio/emirance-760.webp 760w, assets/portfolio/emirance-1400.webp 1400w" sizes="(max-width:900px) 100vw, 58vw" alt="Emirance brand identity mockup" width="1400" height="1000" style="object-position:50% 55%" loading="lazy" decoding="async"></span></button>
+        <div class="pf-side">
+          <p class="pf-kind"><span data-ar="بيوت العطلات">Holiday homes</span></p>
+          <h3 id="emirance-t"><span class="w"><span style="--k:0">Emirance</span></span></h3>
+          <div class="pf-swap">
+            <div class="pf-a">
+              <p class="pf-story" data-ar="علامة حرفية: حرف e الصغير مدمج مع سهم وموقع. يرمز السهم إلى الحركة والتقدّم والاتجاه الصحيح، ويرمز الموقع إلى المكان والعقار.">A lettermark: the small letter e, combined with an arrow and a location. The arrow stands for movement, progress and the right direction. The location stands for place and property.</p>
+              <div class="pf-pal"><span class="pf-pal-l" data-ar="لوحة الألوان">Colour palette</span><div class="pf-sws"><button type="button" class="pf-sw" style="--j:0" data-hex="#003466" aria-label="Copy colour #003466" data-ar-label="نسخ اللون #003466"><i style="background:#003466"></i><span dir="ltr">#003466</span></button><button type="button" class="pf-sw" style="--j:1" data-hex="#FFFFFF" aria-label="Copy colour #FFFFFF" data-ar-label="نسخ اللون #FFFFFF"><i style="background:#FFFFFF"></i><span dir="ltr">#FFFFFF</span></button></div></div>
+            </div>
+            <div class="pf-b">
+              <span class="pf-pal-l" data-ar="نسخ الشعار">Logo versions</span>
+              <div class="pf-lvs" style="--n:3"><figure class="pf-lv lt" style="--tb:#FFFFFF;--i:0"><img src="assets/portfolio/lv-emirance_0.webp" alt="Emirance logo, primary version" width="900" height="229" loading="lazy" decoding="async"><figcaption data-ar="الأساسي">Primary</figcaption></figure><figure class="pf-lv dk" style="--tb:#003466;--i:1"><img src="assets/portfolio/lv-emirance_1.webp" alt="Emirance logo, reverse version" width="900" height="229" loading="lazy" decoding="async"><figcaption data-ar="المعكوس">Reverse</figcaption></figure><figure class="pf-lv dk" style="--tb:#141816;--i:2"><img src="assets/portfolio/lv-emirance_2.webp" alt="Emirance logo, on dark version" width="900" height="229" loading="lazy" decoding="async"><figcaption data-ar="على خلفية داكنة">On dark</figcaption></figure></div>
+            </div>
+          </div>
+        </div>
       </div>
-      <div class="pf-lvs" style="--n:3"><figure class="pf-lv lt" style="--tb:#FFFFFF;--i:0"><img src="assets/portfolio/lv-emirance_0.webp" alt="Emirance logo, primary version" width="900" height="229" loading="lazy" decoding="async"><figcaption data-ar="الأساسي">Primary</figcaption></figure><figure class="pf-lv dk" style="--tb:#003466;--i:1"><img src="assets/portfolio/lv-emirance_1.webp" alt="Emirance logo, reverse version" width="900" height="229" loading="lazy" decoding="async"><figcaption data-ar="المعكوس">Reverse</figcaption></figure><figure class="pf-lv dk" style="--tb:#141816;--i:2"><img src="assets/portfolio/lv-emirance_2.webp" alt="Emirance logo, on dark version" width="900" height="229" loading="lazy" decoding="async"><figcaption data-ar="على خلفية داكنة">On dark</figcaption></figure></div>
     </article>
-    <article class="pf-brand" id="jj" aria-labelledby="jj-t">
-      <button type="button" class="pf-media" data-group="brands" data-full="assets/portfolio/jj-1400.webp" aria-label="View JJ Packers &amp; Movers larger" data-ar-label="عرض JJ Packers &amp; Movers بحجم أكبر"><span class="pf-mi"><img src="assets/portfolio/jj-1400.webp" srcset="assets/portfolio/jj-760.webp 760w, assets/portfolio/jj-1400.webp 1400w" sizes="(max-width:900px) 100vw, 58vw" alt="JJ Packers &amp; Movers brand identity mockup" width="1400" height="1051" style="object-position:50% 35%" loading="lazy" decoding="async"></span></button>
-      <div class="pf-text">
-        <p class="pf-kind" style="--i:0"><span data-ar="التغليف والنقل">Packers and movers</span></p>
-        <h3 id="jj-t" style="--i:1"><span class="w"><span style="--k:0">JJ</span></span> <span class="w"><span style="--k:1">Packers</span></span> <span class="w"><span style="--k:2">&amp;</span></span> <span class="w"><span style="--k:3">Movers</span></span></h3>
-        <p class="pf-story" style="--i:2" data-ar="شعار نصي عريض وجريء بخط Mortend Bold، مع حرف J متعدد الطبقات. صُمّم ليُقرأ بوضوح من بعيد، على الحاويات والشاحنات والمباني.">A bold, wide wordmark in Mortend Bold, with a layered J monogram. Built to read clearly from a distance, on containers, trucks and buildings.</p>
-        <div class="pf-pal" style="--i:3"><span class="pf-pal-l" data-ar="لوحة الألوان">Colour palette</span><div class="pf-sws"><button type="button" class="pf-sw" style="--j:0" data-hex="#213264" aria-label="Copy colour #213264" data-ar-label="نسخ اللون #213264"><i style="background:#213264"></i><span dir="ltr">#213264</span></button><button type="button" class="pf-sw" style="--j:1" data-hex="#496B9B" aria-label="Copy colour #496B9B" data-ar-label="نسخ اللون #496B9B"><i style="background:#496B9B"></i><span dir="ltr">#496B9B</span></button></div></div>
+    <article class="pf-brand" id="jj" aria-labelledby="jj-t" style="--accent:#213264;--wn:4">
+      <div class="pf-stage">
+        <button type="button" class="pf-media" data-group="brands" data-full="assets/portfolio/jj-1400.webp" aria-label="View JJ Packers &amp; Movers larger" data-ar-label="عرض JJ Packers &amp; Movers بحجم أكبر"><span class="pf-mi"><img src="assets/portfolio/jj-1400.webp" srcset="assets/portfolio/jj-760.webp 760w, assets/portfolio/jj-1400.webp 1400w" sizes="(max-width:900px) 100vw, 58vw" alt="JJ Packers &amp; Movers brand identity mockup" width="1400" height="1051" style="object-position:50% 35%" loading="lazy" decoding="async"></span></button>
+        <div class="pf-side">
+          <p class="pf-kind"><span data-ar="التغليف والنقل">Packers and movers</span></p>
+          <h3 id="jj-t"><span class="w"><span style="--k:0">JJ</span></span> <span class="w"><span style="--k:1">Packers</span></span> <span class="w"><span style="--k:2">&amp;</span></span> <span class="w"><span style="--k:3">Movers</span></span></h3>
+          <div class="pf-swap">
+            <div class="pf-a">
+              <p class="pf-story" data-ar="شعار نصي عريض وجريء بخط Mortend Bold، مع حرف J متعدد الطبقات. صُمّم ليُقرأ بوضوح من بعيد، على الحاويات والشاحنات والمباني.">A bold, wide wordmark in Mortend Bold, with a layered J monogram. Built to read clearly from a distance, on containers, trucks and buildings.</p>
+              <div class="pf-pal"><span class="pf-pal-l" data-ar="لوحة الألوان">Colour palette</span><div class="pf-sws"><button type="button" class="pf-sw" style="--j:0" data-hex="#213264" aria-label="Copy colour #213264" data-ar-label="نسخ اللون #213264"><i style="background:#213264"></i><span dir="ltr">#213264</span></button><button type="button" class="pf-sw" style="--j:1" data-hex="#496B9B" aria-label="Copy colour #496B9B" data-ar-label="نسخ اللون #496B9B"><i style="background:#496B9B"></i><span dir="ltr">#496B9B</span></button></div></div>
+            </div>
+            <div class="pf-b">
+              <span class="pf-pal-l" data-ar="نسخ الشعار">Logo versions</span>
+              <div class="pf-lvs" style="--n:4"><figure class="pf-lv lt" style="--tb:#FFFFFF;--i:0"><img src="assets/portfolio/lv-jj_0.webp" alt="JJ Packers &amp; Movers logo, primary version" width="900" height="243" loading="lazy" decoding="async"><figcaption data-ar="الأساسي">Primary</figcaption></figure><figure class="pf-lv dk" style="--tb:#213264;--i:1"><img src="assets/portfolio/lv-jj_1.webp" alt="JJ Packers &amp; Movers logo, reverse version" width="900" height="243" loading="lazy" decoding="async"><figcaption data-ar="المعكوس">Reverse</figcaption></figure><figure class="pf-lv dk" style="--tb:#141816;--i:2"><img src="assets/portfolio/lv-jj_2.webp" alt="JJ Packers &amp; Movers logo, on dark version" width="900" height="243" loading="lazy" decoding="async"><figcaption data-ar="على خلفية داكنة">On dark</figcaption></figure><figure class="pf-lv lt" style="--tb:#DCE3EE;--i:3"><img src="assets/portfolio/lv-jj_3.webp" alt="JJ Packers &amp; Movers logo, brand colour version" width="900" height="243" loading="lazy" decoding="async"><figcaption data-ar="بلون العلامة">Brand colour</figcaption></figure></div>
+            </div>
+          </div>
+        </div>
       </div>
-      <div class="pf-lvs" style="--n:4"><figure class="pf-lv lt" style="--tb:#FFFFFF;--i:0"><img src="assets/portfolio/lv-jj_0.webp" alt="JJ Packers &amp; Movers logo, primary version" width="900" height="243" loading="lazy" decoding="async"><figcaption data-ar="الأساسي">Primary</figcaption></figure><figure class="pf-lv dk" style="--tb:#213264;--i:1"><img src="assets/portfolio/lv-jj_1.webp" alt="JJ Packers &amp; Movers logo, reverse version" width="900" height="243" loading="lazy" decoding="async"><figcaption data-ar="المعكوس">Reverse</figcaption></figure><figure class="pf-lv dk" style="--tb:#141816;--i:2"><img src="assets/portfolio/lv-jj_2.webp" alt="JJ Packers &amp; Movers logo, on dark version" width="900" height="243" loading="lazy" decoding="async"><figcaption data-ar="على خلفية داكنة">On dark</figcaption></figure><figure class="pf-lv lt" style="--tb:#DCE3EE;--i:3"><img src="assets/portfolio/lv-jj_3.webp" alt="JJ Packers &amp; Movers logo, brand colour version" width="900" height="243" loading="lazy" decoding="async"><figcaption data-ar="بلون العلامة">Brand colour</figcaption></figure></div>
     </article>
-    <article class="pf-brand flip" id="afiya" aria-labelledby="afiya-t">
-      <button type="button" class="pf-media" data-group="brands" data-full="assets/portfolio/afiya-1400.webp" aria-label="View Afiya larger" data-ar-label="عرض Afiya بحجم أكبر"><span class="pf-mi"><img src="assets/portfolio/afiya-1400.webp" srcset="assets/portfolio/afiya-760.webp 760w, assets/portfolio/afiya-1400.webp 1400w" sizes="(max-width:900px) 100vw, 58vw" alt="Afiya brand identity mockup" width="1400" height="929" style="object-position:50% 35%" loading="lazy" decoding="async"></span></button>
-      <div class="pf-text">
-        <p class="pf-kind" style="--i:0"><span data-ar="الرعاية الصحية والعافية">Healthcare and wellness</span></p>
-        <h3 id="afiya-t" style="--i:1"><span class="w"><span style="--k:0">Afiya</span></span></h3>
-        <p class="pf-story" style="--i:2" data-ar="هوية خطّية ثنائية اللغة: حروف إنجليزية وعربية مدمجة في علامة واحدة، وكلتاهما تقول الاسم نفسه. يرمز الأخضر إلى الصحة والطبيعة والتجدّد. الشعار: The Art of Better Living.">A bilingual calligraphic identity: English and Arabic lettering fused into one mark, both saying the same name. Green stands for health, nature and rejuvenation. Tagline: The Art of Better Living.</p>
-        <div class="pf-pal" style="--i:3"><span class="pf-pal-l" data-ar="لوحة الألوان">Colour palette</span><div class="pf-sws"><button type="button" class="pf-sw" style="--j:0" data-hex="#4EBD93" aria-label="Copy colour #4EBD93" data-ar-label="نسخ اللون #4EBD93"><i style="background:#4EBD93"></i><span dir="ltr">#4EBD93</span></button><button type="button" class="pf-sw" style="--j:1" data-hex="#04455A" aria-label="Copy colour #04455A" data-ar-label="نسخ اللون #04455A"><i style="background:#04455A"></i><span dir="ltr">#04455A</span></button></div></div>
+    <article class="pf-brand flip" id="afiya" aria-labelledby="afiya-t" style="--accent:#4EBD93;--wn:1">
+      <div class="pf-stage">
+        <button type="button" class="pf-media" data-group="brands" data-full="assets/portfolio/afiya-1400.webp" aria-label="View Afiya larger" data-ar-label="عرض Afiya بحجم أكبر"><span class="pf-mi"><img src="assets/portfolio/afiya-1400.webp" srcset="assets/portfolio/afiya-760.webp 760w, assets/portfolio/afiya-1400.webp 1400w" sizes="(max-width:900px) 100vw, 58vw" alt="Afiya brand identity mockup" width="1400" height="929" style="object-position:50% 35%" loading="lazy" decoding="async"></span></button>
+        <div class="pf-side">
+          <p class="pf-kind"><span data-ar="الرعاية الصحية والعافية">Healthcare and wellness</span></p>
+          <h3 id="afiya-t"><span class="w"><span style="--k:0">Afiya</span></span></h3>
+          <div class="pf-swap">
+            <div class="pf-a">
+              <p class="pf-story" data-ar="هوية خطّية ثنائية اللغة: حروف إنجليزية وعربية مدمجة في علامة واحدة، وكلتاهما تقول الاسم نفسه. يرمز الأخضر إلى الصحة والطبيعة والتجدّد. الشعار: The Art of Better Living.">A bilingual calligraphic identity: English and Arabic lettering fused into one mark, both saying the same name. Green stands for health, nature and rejuvenation. Tagline: The Art of Better Living.</p>
+              <div class="pf-pal"><span class="pf-pal-l" data-ar="لوحة الألوان">Colour palette</span><div class="pf-sws"><button type="button" class="pf-sw" style="--j:0" data-hex="#4EBD93" aria-label="Copy colour #4EBD93" data-ar-label="نسخ اللون #4EBD93"><i style="background:#4EBD93"></i><span dir="ltr">#4EBD93</span></button><button type="button" class="pf-sw" style="--j:1" data-hex="#04455A" aria-label="Copy colour #04455A" data-ar-label="نسخ اللون #04455A"><i style="background:#04455A"></i><span dir="ltr">#04455A</span></button></div></div>
+            </div>
+            <div class="pf-b">
+              <span class="pf-pal-l" data-ar="نسخ الشعار">Logo versions</span>
+              <div class="pf-lvs" style="--n:4"><figure class="pf-lv lt" style="--tb:#FFFFFF;--i:0"><img src="assets/portfolio/lv-afiya_0.webp" alt="Afiya logo, primary version" width="900" height="255" loading="lazy" decoding="async"><figcaption data-ar="الأساسي">Primary</figcaption></figure><figure class="pf-lv dk" style="--tb:#04455A;--i:1"><img src="assets/portfolio/lv-afiya_1.webp" alt="Afiya logo, reverse version" width="900" height="255" loading="lazy" decoding="async"><figcaption data-ar="المعكوس">Reverse</figcaption></figure><figure class="pf-lv dk" style="--tb:#141816;--i:2"><img src="assets/portfolio/lv-afiya_2.webp" alt="Afiya logo, on dark version" width="900" height="255" loading="lazy" decoding="async"><figcaption data-ar="على خلفية داكنة">On dark</figcaption></figure><figure class="pf-lv lt" style="--tb:#4EBD93;--i:3"><img src="assets/portfolio/lv-afiya_3.webp" alt="Afiya logo, brand colour version" width="900" height="255" loading="lazy" decoding="async"><figcaption data-ar="بلون العلامة">Brand colour</figcaption></figure></div>
+            </div>
+          </div>
+        </div>
       </div>
-      <div class="pf-lvs" style="--n:4"><figure class="pf-lv lt" style="--tb:#FFFFFF;--i:0"><img src="assets/portfolio/lv-afiya_0.webp" alt="Afiya logo, primary version" width="900" height="255" loading="lazy" decoding="async"><figcaption data-ar="الأساسي">Primary</figcaption></figure><figure class="pf-lv dk" style="--tb:#04455A;--i:1"><img src="assets/portfolio/lv-afiya_1.webp" alt="Afiya logo, reverse version" width="900" height="255" loading="lazy" decoding="async"><figcaption data-ar="المعكوس">Reverse</figcaption></figure><figure class="pf-lv dk" style="--tb:#141816;--i:2"><img src="assets/portfolio/lv-afiya_2.webp" alt="Afiya logo, on dark version" width="900" height="255" loading="lazy" decoding="async"><figcaption data-ar="على خلفية داكنة">On dark</figcaption></figure><figure class="pf-lv lt" style="--tb:#4EBD93;--i:3"><img src="assets/portfolio/lv-afiya_3.webp" alt="Afiya logo, brand colour version" width="900" height="255" loading="lazy" decoding="async"><figcaption data-ar="بلون العلامة">Brand colour</figcaption></figure></div>
     </article>
-    <article class="pf-brand" id="kadij" aria-labelledby="kadij-t">
-      <button type="button" class="pf-media" data-group="brands" data-full="assets/portfolio/kadij-1400.webp" aria-label="View Kadij larger" data-ar-label="عرض Kadij بحجم أكبر"><span class="pf-mi"><img src="assets/portfolio/kadij-1400.webp" srcset="assets/portfolio/kadij-760.webp 760w, assets/portfolio/kadij-1400.webp 1400w" sizes="(max-width:900px) 100vw, 58vw" alt="Kadij brand identity mockup" width="1400" height="878" style="object-position:50% 60%" loading="lazy" decoding="async"></span></button>
-      <div class="pf-text">
-        <p class="pf-kind" style="--i:0"><span data-ar="أسلوب الحياة">Lifestyle</span></p>
-        <h3 id="kadij-t" style="--i:1"><span class="w"><span style="--k:0">Kadij</span></span></h3>
-        <p class="pf-story" style="--i:2" data-ar="الأناقة في كل لفتة. شعار نصي راقٍ ومخصّص بحروف ناعمة وانسيابية، بالأخضر الداكن والذهبي. صُمّم للأزياء والتغليف واللحظات الكبرى للعلامة.">Elegance in Every Gesture. A refined, custom wordmark with soft, flowing letterforms, in deep green and gold. Made for apparel, packaging and large brand moments.</p>
-        <div class="pf-pal" style="--i:3"><span class="pf-pal-l" data-ar="لوحة الألوان">Colour palette</span><div class="pf-sws"><button type="button" class="pf-sw" style="--j:0" data-hex="#082D1C" aria-label="Copy colour #082D1C" data-ar-label="نسخ اللون #082D1C"><i style="background:#082D1C"></i><span dir="ltr">#082D1C</span></button><button type="button" class="pf-sw" style="--j:1" data-hex="#D4AB5B" aria-label="Copy colour #D4AB5B" data-ar-label="نسخ اللون #D4AB5B"><i style="background:#D4AB5B"></i><span dir="ltr">#D4AB5B</span></button></div></div>
+    <article class="pf-brand" id="kadij" aria-labelledby="kadij-t" style="--accent:#D4AB5B;--wn:1">
+      <div class="pf-stage">
+        <button type="button" class="pf-media" data-group="brands" data-full="assets/portfolio/kadij-1400.webp" aria-label="View Kadij larger" data-ar-label="عرض Kadij بحجم أكبر"><span class="pf-mi"><img src="assets/portfolio/kadij-1400.webp" srcset="assets/portfolio/kadij-760.webp 760w, assets/portfolio/kadij-1400.webp 1400w" sizes="(max-width:900px) 100vw, 58vw" alt="Kadij brand identity mockup" width="1400" height="878" style="object-position:50% 60%" loading="lazy" decoding="async"></span></button>
+        <div class="pf-side">
+          <p class="pf-kind"><span data-ar="أسلوب الحياة">Lifestyle</span></p>
+          <h3 id="kadij-t"><span class="w"><span style="--k:0">Kadij</span></span></h3>
+          <div class="pf-swap">
+            <div class="pf-a">
+              <p class="pf-story" data-ar="الأناقة في كل لفتة. شعار نصي راقٍ ومخصّص بحروف ناعمة وانسيابية، بالأخضر الداكن والذهبي. صُمّم للأزياء والتغليف واللحظات الكبرى للعلامة.">Elegance in Every Gesture. A refined, custom wordmark with soft, flowing letterforms, in deep green and gold. Made for apparel, packaging and large brand moments.</p>
+              <div class="pf-pal"><span class="pf-pal-l" data-ar="لوحة الألوان">Colour palette</span><div class="pf-sws"><button type="button" class="pf-sw" style="--j:0" data-hex="#082D1C" aria-label="Copy colour #082D1C" data-ar-label="نسخ اللون #082D1C"><i style="background:#082D1C"></i><span dir="ltr">#082D1C</span></button><button type="button" class="pf-sw" style="--j:1" data-hex="#D4AB5B" aria-label="Copy colour #D4AB5B" data-ar-label="نسخ اللون #D4AB5B"><i style="background:#D4AB5B"></i><span dir="ltr">#D4AB5B</span></button></div></div>
+            </div>
+            <div class="pf-b">
+              <span class="pf-pal-l" data-ar="نسخ الشعار">Logo versions</span>
+              <div class="pf-lvs" style="--n:4"><figure class="pf-lv lt" style="--tb:#FFFFFF;--i:0"><img src="assets/portfolio/lv-kadij_0.webp" alt="Kadij logo, primary version" width="900" height="355" loading="lazy" decoding="async"><figcaption data-ar="الأساسي">Primary</figcaption></figure><figure class="pf-lv dk" style="--tb:#082D1C;--i:1"><img src="assets/portfolio/lv-kadij_1.webp" alt="Kadij logo, reverse version" width="900" height="355" loading="lazy" decoding="async"><figcaption data-ar="المعكوس">Reverse</figcaption></figure><figure class="pf-lv dk" style="--tb:#141816;--i:2"><img src="assets/portfolio/lv-kadij_2.webp" alt="Kadij logo, on dark version" width="900" height="355" loading="lazy" decoding="async"><figcaption data-ar="على خلفية داكنة">On dark</figcaption></figure><figure class="pf-lv lt" style="--tb:#D4AB5B;--i:3"><img src="assets/portfolio/lv-kadij_3.webp" alt="Kadij logo, brand colour version" width="900" height="355" loading="lazy" decoding="async"><figcaption data-ar="بلون العلامة">Brand colour</figcaption></figure></div>
+            </div>
+          </div>
+        </div>
       </div>
-      <div class="pf-lvs" style="--n:4"><figure class="pf-lv lt" style="--tb:#FFFFFF;--i:0"><img src="assets/portfolio/lv-kadij_0.webp" alt="Kadij logo, primary version" width="900" height="355" loading="lazy" decoding="async"><figcaption data-ar="الأساسي">Primary</figcaption></figure><figure class="pf-lv dk" style="--tb:#082D1C;--i:1"><img src="assets/portfolio/lv-kadij_1.webp" alt="Kadij logo, reverse version" width="900" height="355" loading="lazy" decoding="async"><figcaption data-ar="المعكوس">Reverse</figcaption></figure><figure class="pf-lv dk" style="--tb:#141816;--i:2"><img src="assets/portfolio/lv-kadij_2.webp" alt="Kadij logo, on dark version" width="900" height="355" loading="lazy" decoding="async"><figcaption data-ar="على خلفية داكنة">On dark</figcaption></figure><figure class="pf-lv lt" style="--tb:#D4AB5B;--i:3"><img src="assets/portfolio/lv-kadij_3.webp" alt="Kadij logo, brand colour version" width="900" height="355" loading="lazy" decoding="async"><figcaption data-ar="بلون العلامة">Brand colour</figcaption></figure></div>
     </article>
-    <article class="pf-brand flip" id="zen" aria-labelledby="zen-t">
-      <button type="button" class="pf-media" data-group="brands" data-full="assets/portfolio/zen-1400.webp" aria-label="View Zen Ayurvedic Spa larger" data-ar-label="عرض Zen Ayurvedic Spa بحجم أكبر"><span class="pf-mi"><img src="assets/portfolio/zen-1400.webp" srcset="assets/portfolio/zen-760.webp 760w, assets/portfolio/zen-1400.webp 1400w" sizes="(max-width:900px) 100vw, 58vw" alt="Zen Ayurvedic Spa brand identity mockup" width="1400" height="1050" style="object-position:50% 45%" loading="lazy" decoding="async"></span></button>
-      <div class="pf-text">
-        <p class="pf-kind" style="--i:0"><span data-ar="العافية">Wellness</span></p>
-        <h3 id="zen-t" style="--i:1"><span class="w"><span style="--k:0">Zen</span></span> <span class="w"><span style="--k:1">Ayurvedic</span></span> <span class="w"><span style="--k:2">Spa</span></span></h3>
-        <p class="pf-story" style="--i:2" data-ar="زهرة لوتس ترتفع فوق شعار نصي هادئ وانسيابي، بلون أخضر الغابات الداكن. خط Kenao Sans Serif للاسم، وGlacial Indifference للنصوص المساندة.">A lotus rising above a calm, flowing wordmark, in deep forest green. Kenao Sans Serif for the name, Glacial Indifference for supporting text.</p>
-        <div class="pf-pal" style="--i:3"><span class="pf-pal-l" data-ar="لوحة الألوان">Colour palette</span><div class="pf-sws"><button type="button" class="pf-sw" style="--j:0" data-hex="#003300" aria-label="Copy colour #003300" data-ar-label="نسخ اللون #003300"><i style="background:#003300"></i><span dir="ltr">#003300</span></button><button type="button" class="pf-sw" style="--j:1" data-hex="#FFFFFF" aria-label="Copy colour #FFFFFF" data-ar-label="نسخ اللون #FFFFFF"><i style="background:#FFFFFF"></i><span dir="ltr">#FFFFFF</span></button></div></div>
+    <article class="pf-brand flip" id="zen" aria-labelledby="zen-t" style="--accent:#2CC795;--wn:3">
+      <div class="pf-stage">
+        <button type="button" class="pf-media" data-group="brands" data-full="assets/portfolio/zen-1400.webp" aria-label="View Zen Ayurvedic Spa larger" data-ar-label="عرض Zen Ayurvedic Spa بحجم أكبر"><span class="pf-mi"><img src="assets/portfolio/zen-1400.webp" srcset="assets/portfolio/zen-760.webp 760w, assets/portfolio/zen-1400.webp 1400w" sizes="(max-width:900px) 100vw, 58vw" alt="Zen Ayurvedic Spa brand identity mockup" width="1400" height="1050" style="object-position:50% 45%" loading="lazy" decoding="async"></span></button>
+        <div class="pf-side">
+          <p class="pf-kind"><span data-ar="العافية">Wellness</span></p>
+          <h3 id="zen-t"><span class="w"><span style="--k:0">Zen</span></span> <span class="w"><span style="--k:1">Ayurvedic</span></span> <span class="w"><span style="--k:2">Spa</span></span></h3>
+          <div class="pf-swap">
+            <div class="pf-a">
+              <p class="pf-story" data-ar="زهرة لوتس ترتفع فوق شعار نصي هادئ وانسيابي، بلون أخضر الغابات الداكن. خط Kenao Sans Serif للاسم، وGlacial Indifference للنصوص المساندة.">A lotus rising above a calm, flowing wordmark, in deep forest green. Kenao Sans Serif for the name, Glacial Indifference for supporting text.</p>
+              <div class="pf-pal"><span class="pf-pal-l" data-ar="لوحة الألوان">Colour palette</span><div class="pf-sws"><button type="button" class="pf-sw" style="--j:0" data-hex="#003300" aria-label="Copy colour #003300" data-ar-label="نسخ اللون #003300"><i style="background:#003300"></i><span dir="ltr">#003300</span></button><button type="button" class="pf-sw" style="--j:1" data-hex="#FFFFFF" aria-label="Copy colour #FFFFFF" data-ar-label="نسخ اللون #FFFFFF"><i style="background:#FFFFFF"></i><span dir="ltr">#FFFFFF</span></button></div></div>
+            </div>
+            <div class="pf-b">
+              <span class="pf-pal-l" data-ar="نسخ الشعار">Logo versions</span>
+              <div class="pf-lvs" style="--n:3"><figure class="pf-lv lt" style="--tb:#FFFFFF;--i:0"><img src="assets/portfolio/lv-zen_0.webp" alt="Zen Ayurvedic Spa logo, primary version" width="759" height="900" loading="lazy" decoding="async"><figcaption data-ar="الأساسي">Primary</figcaption></figure><figure class="pf-lv dk" style="--tb:#003300;--i:1"><img src="assets/portfolio/lv-zen_1.webp" alt="Zen Ayurvedic Spa logo, reverse version" width="759" height="900" loading="lazy" decoding="async"><figcaption data-ar="المعكوس">Reverse</figcaption></figure><figure class="pf-lv dk" style="--tb:#141816;--i:2"><img src="assets/portfolio/lv-zen_2.webp" alt="Zen Ayurvedic Spa logo, on dark version" width="759" height="900" loading="lazy" decoding="async"><figcaption data-ar="على خلفية داكنة">On dark</figcaption></figure></div>
+            </div>
+          </div>
+        </div>
       </div>
-      <div class="pf-lvs" style="--n:3"><figure class="pf-lv lt" style="--tb:#FFFFFF;--i:0"><img src="assets/portfolio/lv-zen_0.webp" alt="Zen Ayurvedic Spa logo, primary version" width="759" height="900" loading="lazy" decoding="async"><figcaption data-ar="الأساسي">Primary</figcaption></figure><figure class="pf-lv dk" style="--tb:#003300;--i:1"><img src="assets/portfolio/lv-zen_1.webp" alt="Zen Ayurvedic Spa logo, reverse version" width="759" height="900" loading="lazy" decoding="async"><figcaption data-ar="المعكوس">Reverse</figcaption></figure><figure class="pf-lv dk" style="--tb:#141816;--i:2"><img src="assets/portfolio/lv-zen_2.webp" alt="Zen Ayurvedic Spa logo, on dark version" width="759" height="900" loading="lazy" decoding="async"><figcaption data-ar="على خلفية داكنة">On dark</figcaption></figure></div>
     </article>
-    <article class="pf-brand" id="riya" aria-labelledby="riya-t">
-      <button type="button" class="pf-media" data-group="brands" data-full="assets/portfolio/riya-1400.webp" aria-label="View Riya Builders larger" data-ar-label="عرض Riya Builders بحجم أكبر"><span class="pf-mi"><img src="assets/portfolio/riya-1400.webp" srcset="assets/portfolio/riya-760.webp 760w, assets/portfolio/riya-1400.webp 1400w" sizes="(max-width:900px) 100vw, 58vw" alt="Riya Builders brand identity mockup" width="1400" height="1000" style="object-position:50% 30%" loading="lazy" decoding="async"></span></button>
-      <div class="pf-text">
-        <p class="pf-kind" style="--i:0"><span data-ar="البناء والتشييد">Construction</span></p>
-        <h3 id="riya-t" style="--i:1"><span class="w"><span style="--k:0">Riya</span></span> <span class="w"><span style="--k:1">Builders</span></span></h3>
-        <p class="pf-story" style="--i:2" data-ar="شعار نصي كلاسيكي بخط Baskerville، مع حرف R بطابع معماري. يمنحه الرمادي الدافئ والبيج الناعم إحساسًا هادئًا وراقيًا ومبنيًا ليدوم.">A classic serif wordmark in Baskerville, with an architectural R monogram. Warm taupe and soft beige give it a calm, premium, built-to-last feel.</p>
-        <div class="pf-pal" style="--i:3"><span class="pf-pal-l" data-ar="لوحة الألوان">Colour palette</span><div class="pf-sws"><button type="button" class="pf-sw" style="--j:0" data-hex="#8E7666" aria-label="Copy colour #8E7666" data-ar-label="نسخ اللون #8E7666"><i style="background:#8E7666"></i><span dir="ltr">#8E7666</span></button><button type="button" class="pf-sw" style="--j:1" data-hex="#E7DCCA" aria-label="Copy colour #E7DCCA" data-ar-label="نسخ اللون #E7DCCA"><i style="background:#E7DCCA"></i><span dir="ltr">#E7DCCA</span></button><button type="button" class="pf-sw" style="--j:2" data-hex="#000000" aria-label="Copy colour #000000" data-ar-label="نسخ اللون #000000"><i style="background:#000000"></i><span dir="ltr">#000000</span></button></div></div>
+    <article class="pf-brand" id="riya" aria-labelledby="riya-t" style="--accent:#8E7666;--wn:2">
+      <div class="pf-stage">
+        <button type="button" class="pf-media" data-group="brands" data-full="assets/portfolio/riya-1400.webp" aria-label="View Riya Builders larger" data-ar-label="عرض Riya Builders بحجم أكبر"><span class="pf-mi"><img src="assets/portfolio/riya-1400.webp" srcset="assets/portfolio/riya-760.webp 760w, assets/portfolio/riya-1400.webp 1400w" sizes="(max-width:900px) 100vw, 58vw" alt="Riya Builders brand identity mockup" width="1400" height="1000" style="object-position:50% 30%" loading="lazy" decoding="async"></span></button>
+        <div class="pf-side">
+          <p class="pf-kind"><span data-ar="البناء والتشييد">Construction</span></p>
+          <h3 id="riya-t"><span class="w"><span style="--k:0">Riya</span></span> <span class="w"><span style="--k:1">Builders</span></span></h3>
+          <div class="pf-swap">
+            <div class="pf-a">
+              <p class="pf-story" data-ar="شعار نصي كلاسيكي بخط Baskerville، مع حرف R بطابع معماري. يمنحه الرمادي الدافئ والبيج الناعم إحساسًا هادئًا وراقيًا ومبنيًا ليدوم.">A classic serif wordmark in Baskerville, with an architectural R monogram. Warm taupe and soft beige give it a calm, premium, built-to-last feel.</p>
+              <div class="pf-pal"><span class="pf-pal-l" data-ar="لوحة الألوان">Colour palette</span><div class="pf-sws"><button type="button" class="pf-sw" style="--j:0" data-hex="#8E7666" aria-label="Copy colour #8E7666" data-ar-label="نسخ اللون #8E7666"><i style="background:#8E7666"></i><span dir="ltr">#8E7666</span></button><button type="button" class="pf-sw" style="--j:1" data-hex="#E7DCCA" aria-label="Copy colour #E7DCCA" data-ar-label="نسخ اللون #E7DCCA"><i style="background:#E7DCCA"></i><span dir="ltr">#E7DCCA</span></button><button type="button" class="pf-sw" style="--j:2" data-hex="#000000" aria-label="Copy colour #000000" data-ar-label="نسخ اللون #000000"><i style="background:#000000"></i><span dir="ltr">#000000</span></button></div></div>
+            </div>
+            <div class="pf-b">
+              <span class="pf-pal-l" data-ar="نسخ الشعار">Logo versions</span>
+              <div class="pf-lvs" style="--n:3"><figure class="pf-lv lt" style="--tb:#FFFFFF;--i:0"><img src="assets/portfolio/lv-riya_0.webp" alt="Riya Builders logo, primary version" width="900" height="255" loading="lazy" decoding="async"><figcaption data-ar="الأساسي">Primary</figcaption></figure><figure class="pf-lv dk" style="--tb:#000000;--i:1"><img src="assets/portfolio/lv-riya_1.webp" alt="Riya Builders logo, reverse version" width="900" height="255" loading="lazy" decoding="async"><figcaption data-ar="المعكوس">Reverse</figcaption></figure><figure class="pf-lv dk" style="--tb:#141816;--i:2"><img src="assets/portfolio/lv-riya_2.webp" alt="Riya Builders logo, on dark version" width="900" height="255" loading="lazy" decoding="async"><figcaption data-ar="على خلفية داكنة">On dark</figcaption></figure></div>
+            </div>
+          </div>
+        </div>
       </div>
-      <div class="pf-lvs" style="--n:3"><figure class="pf-lv lt" style="--tb:#FFFFFF;--i:0"><img src="assets/portfolio/lv-riya_0.webp" alt="Riya Builders logo, primary version" width="900" height="255" loading="lazy" decoding="async"><figcaption data-ar="الأساسي">Primary</figcaption></figure><figure class="pf-lv dk" style="--tb:#000000;--i:1"><img src="assets/portfolio/lv-riya_1.webp" alt="Riya Builders logo, reverse version" width="900" height="255" loading="lazy" decoding="async"><figcaption data-ar="المعكوس">Reverse</figcaption></figure><figure class="pf-lv dk" style="--tb:#141816;--i:2"><img src="assets/portfolio/lv-riya_2.webp" alt="Riya Builders logo, on dark version" width="900" height="255" loading="lazy" decoding="async"><figcaption data-ar="على خلفية داكنة">On dark</figcaption></figure></div>
     </article>
-    <article class="pf-brand flip" id="galaxy" aria-labelledby="galaxy-t">
-      <button type="button" class="pf-media" data-group="brands" data-full="assets/portfolio/galaxy-1400.webp" aria-label="View Galaxy Bakes larger" data-ar-label="عرض Galaxy Bakes بحجم أكبر"><span class="pf-mi"><img src="assets/portfolio/galaxy-1400.webp" srcset="assets/portfolio/galaxy-760.webp 760w, assets/portfolio/galaxy-1400.webp 1159w" sizes="(max-width:900px) 100vw, 58vw" alt="Galaxy Bakes brand identity mockup" width="1159" height="869" style="object-position:50% 50%" loading="lazy" decoding="async"></span></button>
-      <div class="pf-text">
-        <p class="pf-kind" style="--i:0"><span data-ar="الأغذية والمخبوزات">Food and bakery</span></p>
-        <h3 id="galaxy-t" style="--i:1"><span class="w"><span style="--k:0">Galaxy</span></span> <span class="w"><span style="--k:1">Bakes</span></span></h3>
-        <p class="pf-story" style="--i:2" data-ar="دوّامة دافئة تستحضر نعومة الكريمة ومتعة المخبوزات الطازجة، مع خط يدوي أنيق. يمنحه العنابي الداكن ولون الكراميل إحساسًا راقيًا ومرحّبًا، من لافتة المحل إلى كوب القهوة والكيس الورقي.">A warm swirl that echoes the smooth texture of cream and the joy of something freshly baked, with an elegant hand-lettered script. Deep burgundy and caramel give it a premium, inviting feel, from the shop sign to the coffee cup and the paper bag.</p>
-        <div class="pf-pal" style="--i:3"><span class="pf-pal-l" data-ar="لوحة الألوان">Colour palette</span><div class="pf-sws"><button type="button" class="pf-sw" style="--j:0" data-hex="#8F3232" aria-label="Copy colour #8F3232" data-ar-label="نسخ اللون #8F3232"><i style="background:#8F3232"></i><span dir="ltr">#8F3232</span></button><button type="button" class="pf-sw" style="--j:1" data-hex="#D6B690" aria-label="Copy colour #D6B690" data-ar-label="نسخ اللون #D6B690"><i style="background:#D6B690"></i><span dir="ltr">#D6B690</span></button></div></div>
+    <article class="pf-brand flip" id="galaxy" aria-labelledby="galaxy-t" style="--accent:#8F3232;--wn:2">
+      <div class="pf-stage">
+        <button type="button" class="pf-media" data-group="brands" data-full="assets/portfolio/galaxy-1400.webp" aria-label="View Galaxy Bakes larger" data-ar-label="عرض Galaxy Bakes بحجم أكبر"><span class="pf-mi"><img src="assets/portfolio/galaxy-1400.webp" srcset="assets/portfolio/galaxy-760.webp 760w, assets/portfolio/galaxy-1400.webp 1159w" sizes="(max-width:900px) 100vw, 58vw" alt="Galaxy Bakes brand identity mockup" width="1159" height="869" style="object-position:50% 50%" loading="lazy" decoding="async"></span></button>
+        <div class="pf-side">
+          <p class="pf-kind"><span data-ar="الأغذية والمخبوزات">Food and bakery</span></p>
+          <h3 id="galaxy-t"><span class="w"><span style="--k:0">Galaxy</span></span> <span class="w"><span style="--k:1">Bakes</span></span></h3>
+          <div class="pf-swap">
+            <div class="pf-a">
+              <p class="pf-story" data-ar="دوّامة دافئة تستحضر نعومة الكريمة ومتعة المخبوزات الطازجة، مع خط يدوي أنيق. يمنحه العنابي الداكن ولون الكراميل إحساسًا راقيًا ومرحّبًا، من لافتة المحل إلى كوب القهوة والكيس الورقي.">A warm swirl that echoes the smooth texture of cream and the joy of something freshly baked, with an elegant hand-lettered script. Deep burgundy and caramel give it a premium, inviting feel, from the shop sign to the coffee cup and the paper bag.</p>
+              <div class="pf-pal"><span class="pf-pal-l" data-ar="لوحة الألوان">Colour palette</span><div class="pf-sws"><button type="button" class="pf-sw" style="--j:0" data-hex="#8F3232" aria-label="Copy colour #8F3232" data-ar-label="نسخ اللون #8F3232"><i style="background:#8F3232"></i><span dir="ltr">#8F3232</span></button><button type="button" class="pf-sw" style="--j:1" data-hex="#D6B690" aria-label="Copy colour #D6B690" data-ar-label="نسخ اللون #D6B690"><i style="background:#D6B690"></i><span dir="ltr">#D6B690</span></button></div></div>
+            </div>
+            <div class="pf-b">
+              <span class="pf-pal-l" data-ar="نسخ الشعار">Logo versions</span>
+              <div class="pf-lvs" style="--n:4"><figure class="pf-lv lt" style="--tb:#FFFFFF;--i:0"><img src="assets/portfolio/lv-galaxy_0.webp" alt="Galaxy Bakes logo, primary version" width="900" height="709" loading="lazy" decoding="async"><figcaption data-ar="الأساسي">Primary</figcaption></figure><figure class="pf-lv dk" style="--tb:#8F3232;--i:1"><img src="assets/portfolio/lv-galaxy_1.webp" alt="Galaxy Bakes logo, reverse version" width="900" height="709" loading="lazy" decoding="async"><figcaption data-ar="المعكوس">Reverse</figcaption></figure><figure class="pf-lv dk" style="--tb:#141816;--i:2"><img src="assets/portfolio/lv-galaxy_2.webp" alt="Galaxy Bakes logo, on dark version" width="900" height="709" loading="lazy" decoding="async"><figcaption data-ar="على خلفية داكنة">On dark</figcaption></figure><figure class="pf-lv lt" style="--tb:#D6B690;--i:3"><img src="assets/portfolio/lv-galaxy_3.webp" alt="Galaxy Bakes logo, brand colour version" width="900" height="709" loading="lazy" decoding="async"><figcaption data-ar="بلون العلامة">Brand colour</figcaption></figure></div>
+            </div>
+          </div>
+        </div>
       </div>
-      <div class="pf-lvs" style="--n:4"><figure class="pf-lv lt" style="--tb:#FFFFFF;--i:0"><img src="assets/portfolio/lv-galaxy_0.webp" alt="Galaxy Bakes logo, primary version" width="900" height="709" loading="lazy" decoding="async"><figcaption data-ar="الأساسي">Primary</figcaption></figure><figure class="pf-lv dk" style="--tb:#8F3232;--i:1"><img src="assets/portfolio/lv-galaxy_1.webp" alt="Galaxy Bakes logo, reverse version" width="900" height="709" loading="lazy" decoding="async"><figcaption data-ar="المعكوس">Reverse</figcaption></figure><figure class="pf-lv dk" style="--tb:#141816;--i:2"><img src="assets/portfolio/lv-galaxy_2.webp" alt="Galaxy Bakes logo, on dark version" width="900" height="709" loading="lazy" decoding="async"><figcaption data-ar="على خلفية داكنة">On dark</figcaption></figure><figure class="pf-lv lt" style="--tb:#D6B690;--i:3"><img src="assets/portfolio/lv-galaxy_3.webp" alt="Galaxy Bakes logo, brand colour version" width="900" height="709" loading="lazy" decoding="async"><figcaption data-ar="بلون العلامة">Brand colour</figcaption></figure></div>
     </article>
-    <article class="pf-brand" id="yeu" aria-labelledby="yeu-t">
-      <button type="button" class="pf-media" data-group="brands" data-full="assets/portfolio/yeu-1400.webp" aria-label="View Yêu Cà Phê larger" data-ar-label="عرض Yêu Cà Phê بحجم أكبر"><span class="pf-mi"><img src="assets/portfolio/yeu-1400.webp" srcset="assets/portfolio/yeu-760.webp 760w, assets/portfolio/yeu-1400.webp 1400w" sizes="(max-width:900px) 100vw, 58vw" alt="Yêu Cà Phê brand identity mockup" width="1400" height="787" style="object-position:50% 50%" loading="lazy" decoding="async"></span></button>
-      <div class="pf-text">
-        <p class="pf-kind" style="--i:0"><span data-ar="مقهى">Café</span></p>
-        <h3 id="yeu-t" style="--i:1"><span class="w"><span style="--k:0">Yêu</span></span> <span class="w"><span style="--k:1">Cà</span></span> <span class="w"><span style="--k:2">Phê</span></span></h3>
-        <p class="pf-story" style="--i:2" data-ar="هوية تدور حول اللحظات اليومية البسيطة: القهوة والشاي والأحاديث السهلة. الأيقونة نصف كوب قهوة يُقرأ أيضًا كعلامة اقتباس، للأحاديث واللحظات المشتركة، ويحافظ الخط الناعم المستدير على دفئها.">All about simple, everyday moments: coffee, tea and easy conversations. The icon is half a coffee mug that also reads as a quote mark, for chats and shared moments. Soft, rounded type keeps it warm.</p>
-        <div class="pf-pal" style="--i:3"><span class="pf-pal-l" data-ar="لوحة الألوان">Colour palette</span><div class="pf-sws"><button type="button" class="pf-sw" style="--j:0" data-hex="#C79385" aria-label="Copy colour #C79385" data-ar-label="نسخ اللون #C79385"><i style="background:#C79385"></i><span dir="ltr">#C79385</span></button><button type="button" class="pf-sw" style="--j:1" data-hex="#FAFDF3" aria-label="Copy colour #FAFDF3" data-ar-label="نسخ اللون #FAFDF3"><i style="background:#FAFDF3"></i><span dir="ltr">#FAFDF3</span></button></div></div>
+    <article class="pf-brand" id="yeu" aria-labelledby="yeu-t" style="--accent:#C79385;--wn:3">
+      <div class="pf-stage">
+        <button type="button" class="pf-media" data-group="brands" data-full="assets/portfolio/yeu-1400.webp" aria-label="View Yêu Cà Phê larger" data-ar-label="عرض Yêu Cà Phê بحجم أكبر"><span class="pf-mi"><img src="assets/portfolio/yeu-1400.webp" srcset="assets/portfolio/yeu-760.webp 760w, assets/portfolio/yeu-1400.webp 1400w" sizes="(max-width:900px) 100vw, 58vw" alt="Yêu Cà Phê brand identity mockup" width="1400" height="787" style="object-position:50% 50%" loading="lazy" decoding="async"></span></button>
+        <div class="pf-side">
+          <p class="pf-kind"><span data-ar="مقهى">Café</span></p>
+          <h3 id="yeu-t"><span class="w"><span style="--k:0">Yêu</span></span> <span class="w"><span style="--k:1">Cà</span></span> <span class="w"><span style="--k:2">Phê</span></span></h3>
+          <div class="pf-swap">
+            <div class="pf-a">
+              <p class="pf-story" data-ar="هوية تدور حول اللحظات اليومية البسيطة: القهوة والشاي والأحاديث السهلة. الأيقونة نصف كوب قهوة يُقرأ أيضًا كعلامة اقتباس، للأحاديث واللحظات المشتركة، ويحافظ الخط الناعم المستدير على دفئها.">All about simple, everyday moments: coffee, tea and easy conversations. The icon is half a coffee mug that also reads as a quote mark, for chats and shared moments. Soft, rounded type keeps it warm.</p>
+              <div class="pf-pal"><span class="pf-pal-l" data-ar="لوحة الألوان">Colour palette</span><div class="pf-sws"><button type="button" class="pf-sw" style="--j:0" data-hex="#C79385" aria-label="Copy colour #C79385" data-ar-label="نسخ اللون #C79385"><i style="background:#C79385"></i><span dir="ltr">#C79385</span></button><button type="button" class="pf-sw" style="--j:1" data-hex="#FAFDF3" aria-label="Copy colour #FAFDF3" data-ar-label="نسخ اللون #FAFDF3"><i style="background:#FAFDF3"></i><span dir="ltr">#FAFDF3</span></button></div></div>
+            </div>
+            <div class="pf-b">
+              <span class="pf-pal-l" data-ar="نسخ الشعار">Logo versions</span>
+              <div class="pf-lvs" style="--n:4"><figure class="pf-lv lt" style="--tb:#FAFDF3;--i:0"><img src="assets/portfolio/lv-yeu_0.webp" alt="Yêu Cà Phê logo, primary version" width="900" height="425" loading="lazy" decoding="async"><figcaption data-ar="الأساسي">Primary</figcaption></figure><figure class="pf-lv lt" style="--tb:#C79385;--i:1"><img src="assets/portfolio/lv-yeu_1.webp" alt="Yêu Cà Phê logo, reverse version" width="900" height="425" loading="lazy" decoding="async"><figcaption data-ar="المعكوس">Reverse</figcaption></figure><figure class="pf-lv dk" style="--tb:#141816;--i:2"><img src="assets/portfolio/lv-yeu_2.webp" alt="Yêu Cà Phê logo, on dark version" width="900" height="425" loading="lazy" decoding="async"><figcaption data-ar="على خلفية داكنة">On dark</figcaption></figure><figure class="pf-lv lt" style="--tb:#FAFDF3;--i:3"><img src="assets/portfolio/lv-yeu_3.webp" alt="Yêu Cà Phê logo, brand colour version" width="900" height="425" loading="lazy" decoding="async"><figcaption data-ar="بلون العلامة">Brand colour</figcaption></figure></div>
+            </div>
+          </div>
+        </div>
       </div>
-      <div class="pf-lvs" style="--n:4"><figure class="pf-lv lt" style="--tb:#FAFDF3;--i:0"><img src="assets/portfolio/lv-yeu_0.webp" alt="Yêu Cà Phê logo, primary version" width="900" height="425" loading="lazy" decoding="async"><figcaption data-ar="الأساسي">Primary</figcaption></figure><figure class="pf-lv lt" style="--tb:#C79385;--i:1"><img src="assets/portfolio/lv-yeu_1.webp" alt="Yêu Cà Phê logo, reverse version" width="900" height="425" loading="lazy" decoding="async"><figcaption data-ar="المعكوس">Reverse</figcaption></figure><figure class="pf-lv dk" style="--tb:#141816;--i:2"><img src="assets/portfolio/lv-yeu_2.webp" alt="Yêu Cà Phê logo, on dark version" width="900" height="425" loading="lazy" decoding="async"><figcaption data-ar="على خلفية داكنة">On dark</figcaption></figure><figure class="pf-lv lt" style="--tb:#FAFDF3;--i:3"><img src="assets/portfolio/lv-yeu_3.webp" alt="Yêu Cà Phê logo, brand colour version" width="900" height="425" loading="lazy" decoding="async"><figcaption data-ar="بلون العلامة">Brand colour</figcaption></figure></div>
     </article>
-    <article class="pf-brand flip" id="bf" aria-labelledby="bf-t">
-      <button type="button" class="pf-media" data-group="brands" data-full="assets/portfolio/bf-1400.webp" aria-label="View Behind the Founder larger" data-ar-label="عرض Behind the Founder بحجم أكبر"><span class="pf-mi"><img src="assets/portfolio/bf-1400.webp" srcset="assets/portfolio/bf-760.webp 760w, assets/portfolio/bf-1400.webp 1400w" sizes="(max-width:900px) 100vw, 58vw" alt="Behind the Founder brand identity mockup" width="1400" height="875" style="object-position:50% 50%" loading="lazy" decoding="async"></span></button>
-      <div class="pf-text">
-        <p class="pf-kind" style="--i:0"><span data-ar="مجتمع أعمال">Business community</span></p>
-        <h3 id="bf-t" style="--i:1"><span class="w"><span style="--k:0">Behind</span></span> <span class="w"><span style="--k:1">the</span></span> <span class="w"><span style="--k:2">Founder</span></span></h3>
-        <p class="pf-story" style="--i:2" data-ar="مجتمع أعمال على إنستغرام يشارك قصة مؤسس كل يوم. يجمع الشعار بين حرفي B وF مع قطعة الحصان في الشطرنج: الاستراتيجية والطموح والأشخاص الذين يقفون خلف العلامات التجارية.">A business community on Instagram that shares a founder&#x27;s story every day. The crest joins the letters B and F with a knight chess piece: strategy, ambition and the people behind the brands.</p>
-        <div class="pf-pal" style="--i:3"><span class="pf-pal-l" data-ar="لوحة الألوان">Colour palette</span><div class="pf-sws"><button type="button" class="pf-sw" style="--j:0" data-hex="#141C28" aria-label="Copy colour #141C28" data-ar-label="نسخ اللون #141C28"><i style="background:#141C28"></i><span dir="ltr">#141C28</span></button><button type="button" class="pf-sw" style="--j:1" data-hex="#64758A" aria-label="Copy colour #64758A" data-ar-label="نسخ اللون #64758A"><i style="background:#64758A"></i><span dir="ltr">#64758A</span></button><button type="button" class="pf-sw" style="--j:2" data-hex="#FFFFFF" aria-label="Copy colour #FFFFFF" data-ar-label="نسخ اللون #FFFFFF"><i style="background:#FFFFFF"></i><span dir="ltr">#FFFFFF</span></button></div></div>
+    <article class="pf-brand flip" id="bf" aria-labelledby="bf-t" style="--accent:#64758A;--wn:3">
+      <div class="pf-stage">
+        <button type="button" class="pf-media" data-group="brands" data-full="assets/portfolio/bf-1400.webp" aria-label="View Behind the Founder larger" data-ar-label="عرض Behind the Founder بحجم أكبر"><span class="pf-mi"><img src="assets/portfolio/bf-1400.webp" srcset="assets/portfolio/bf-760.webp 760w, assets/portfolio/bf-1400.webp 1400w" sizes="(max-width:900px) 100vw, 58vw" alt="Behind the Founder brand identity mockup" width="1400" height="875" style="object-position:50% 50%" loading="lazy" decoding="async"></span></button>
+        <div class="pf-side">
+          <p class="pf-kind"><span data-ar="مجتمع أعمال">Business community</span></p>
+          <h3 id="bf-t"><span class="w"><span style="--k:0">Behind</span></span> <span class="w"><span style="--k:1">the</span></span> <span class="w"><span style="--k:2">Founder</span></span></h3>
+          <div class="pf-swap">
+            <div class="pf-a">
+              <p class="pf-story" data-ar="مجتمع أعمال على إنستغرام يشارك قصة مؤسس كل يوم. يجمع الشعار بين حرفي B وF مع قطعة الحصان في الشطرنج: الاستراتيجية والطموح والأشخاص الذين يقفون خلف العلامات التجارية.">A business community on Instagram that shares a founder&#x27;s story every day. The crest joins the letters B and F with a knight chess piece: strategy, ambition and the people behind the brands.</p>
+              <div class="pf-pal"><span class="pf-pal-l" data-ar="لوحة الألوان">Colour palette</span><div class="pf-sws"><button type="button" class="pf-sw" style="--j:0" data-hex="#141C28" aria-label="Copy colour #141C28" data-ar-label="نسخ اللون #141C28"><i style="background:#141C28"></i><span dir="ltr">#141C28</span></button><button type="button" class="pf-sw" style="--j:1" data-hex="#64758A" aria-label="Copy colour #64758A" data-ar-label="نسخ اللون #64758A"><i style="background:#64758A"></i><span dir="ltr">#64758A</span></button><button type="button" class="pf-sw" style="--j:2" data-hex="#FFFFFF" aria-label="Copy colour #FFFFFF" data-ar-label="نسخ اللون #FFFFFF"><i style="background:#FFFFFF"></i><span dir="ltr">#FFFFFF</span></button></div></div>
+            </div>
+            <div class="pf-b">
+              <span class="pf-pal-l" data-ar="نسخ الشعار">Logo versions</span>
+              <div class="pf-lvs" style="--n:3"><figure class="pf-lv lt" style="--tb:#FFFFFF;--i:0"><img src="assets/portfolio/lv-bf_0.webp" alt="Behind the Founder logo, primary version" width="828" height="900" loading="lazy" decoding="async"><figcaption data-ar="الأساسي">Primary</figcaption></figure><figure class="pf-lv dk" style="--tb:#141C28;--i:1"><img src="assets/portfolio/lv-bf_1.webp" alt="Behind the Founder logo, reverse version" width="828" height="900" loading="lazy" decoding="async"><figcaption data-ar="المعكوس">Reverse</figcaption></figure><figure class="pf-lv dk" style="--tb:#64758A;--i:2"><img src="assets/portfolio/lv-bf_2.webp" alt="Behind the Founder logo, brand colour version" width="828" height="900" loading="lazy" decoding="async"><figcaption data-ar="بلون العلامة">Brand colour</figcaption></figure></div>
+            </div>
+          </div>
+        </div>
       </div>
-      <div class="pf-lvs" style="--n:3"><figure class="pf-lv lt" style="--tb:#FFFFFF;--i:0"><img src="assets/portfolio/lv-bf_0.webp" alt="Behind the Founder logo, primary version" width="828" height="900" loading="lazy" decoding="async"><figcaption data-ar="الأساسي">Primary</figcaption></figure><figure class="pf-lv dk" style="--tb:#141C28;--i:1"><img src="assets/portfolio/lv-bf_1.webp" alt="Behind the Founder logo, reverse version" width="828" height="900" loading="lazy" decoding="async"><figcaption data-ar="المعكوس">Reverse</figcaption></figure><figure class="pf-lv dk" style="--tb:#64758A;--i:2"><img src="assets/portfolio/lv-bf_2.webp" alt="Behind the Founder logo, brand colour version" width="828" height="900" loading="lazy" decoding="async"><figcaption data-ar="بلون العلامة">Brand colour</figcaption></figure></div>
     </article>
     </div>
   </section>
@@ -1177,7 +1296,7 @@ html:not(.js) .pf-facts li>span{opacity:1;transform:none}
   var d=document,root=d.documentElement,W=window;
   root.classList.add('js');
   function fail(name,e){try{console.error('[Beezy] '+name+' stopped:',e)}catch(x){}}
-  function unhide(){try{[].forEach.call(d.querySelectorAll('.pre'),function(el){el.classList.remove('pre')});[].forEach.call(d.querySelectorAll('.pf-media,.pf-text,.pf-lvs,.pf-poster,.pf-grid'),function(el){el.style.setProperty('--p','1')});var fx=d.querySelector('.pf-facts');if(fx)fx.classList.add('go')}catch(e){}}
+  function unhide(){try{[].forEach.call(d.querySelectorAll('.pre'),function(el){el.classList.remove('pre')});[].forEach.call(d.querySelectorAll('.pf-poster,.pf-grid'),function(el){el.style.setProperty('--p','1')});root.classList.remove('pin');var fx=d.querySelector('.pf-facts');if(fx)fx.classList.add('go')}catch(e){}}
   W.addEventListener('error',unhide);W.addEventListener('beforeprint',unhide);
   function $(id){return d.getElementById(id)}
   var isAr=function(){return root.lang==='ar'};
@@ -1220,9 +1339,8 @@ html:not(.js) .pf-facts li>span{opacity:1;transform:none}
   var parts=[];
   try{
     if(!reduce){
-      var BR=[].slice.call(d.querySelectorAll('.pf-media,.pf-text,.pf-lvs'));
       var PO=[].slice.call(d.querySelectorAll('.pf-poster,.pf-grid'));
-      BR.concat(PO).forEach(function(el){parts.push({el:el,cur:-1,poster:PO.indexOf(el)>-1,mi:el.querySelector('.pf-mi'),big:el.querySelector('.pf-big')})});
+      PO.forEach(function(el){parts.push({el:el,cur:-1,poster:true})});
       var running=false,vh=W.innerHeight||800;
       var clamp=function(v){return v<0?0:v>1?1:v};
       function tick(){
@@ -1237,7 +1355,6 @@ html:not(.js) .pf-facts li>span{opacity:1;transform:none}
           var next=q.cur<0?target:q.cur+(target-q.cur)*.16;
           if(Math.abs(target-next)<.002)next=target;else moving=true;
           if(next!==q.cur){q.cur=next;q.el.style.setProperty('--p',next.toFixed(4))}
-          if(q.mi||q.big){var c=(r.top+r.height/2-vh/2)/vh;if(c>-1.5&&c<1.5){if(q.mi)q.mi.style.setProperty('--py',(c*-36).toFixed(1)+'px');if(q.big)q.big.style.setProperty('--pt',(c*70).toFixed(1)+'px')}}
         }
         if(moving)kick();
       }
@@ -1247,6 +1364,36 @@ html:not(.js) .pf-facts li>span{opacity:1;transform:none}
       tick();
     }
   }catch(e){fail('scroll motion',e);unhide()}
+
+  /* brand stages: while a brand's track scrolls past, its stage stays on screen and --t runs
+     0 → 1 (eased toward the target each frame, so it glides and rewinds smoothly). Pinning is
+     used only where it fits: motion allowed and a screen at least 620px tall. */
+  try{
+    var stages=[].slice.call(d.querySelectorAll('.pf-brand')).map(function(b){return {b:b,st:b.querySelector('.pf-stage'),md:b.querySelector('.pf-media'),cur:-1,atB:false}});
+    var pinOk=function(){return !reduce&&(W.innerHeight||0)>=620&&'IntersectionObserver' in W};
+    var sRun=false;
+    function measure(){stages.forEach(function(s){
+      if(!s.md)return; var w=s.st.clientWidth,c=s.md.offsetLeft+s.md.offsetWidth/2;
+      s.b.style.setProperty('--mx',((w/2-c)||0).toFixed(1)+'px');});}
+    function sTick(){
+      sRun=false;if(!root.classList.contains('pin'))return;
+      var vh=W.innerHeight||800,moving=false,rs=stages.map(function(s){return s.b.getBoundingClientRect()});
+      stages.forEach(function(s,i){
+        var r=rs[i];if(r.bottom<-vh||r.top>2*vh){if(s.cur!==-1&&r.top>2*vh&&s.cur!==0){s.cur=0;s.b.style.setProperty('--t','0')}else if(r.bottom<-vh&&s.cur!==1){s.cur=1;s.b.style.setProperty('--t','1')}return}
+        var span=r.height-vh,target=span>0?Math.min(1,Math.max(0,-r.top/span)):1;
+        var next=s.cur<0?target:s.cur+(target-s.cur)*.14;
+        if(Math.abs(target-next)<.0015)next=target;else moving=true;
+        if(next!==s.cur){s.cur=next;s.b.style.setProperty('--t',next.toFixed(4))}
+        var atB=next>.66;if(atB!==s.atB){s.atB=atB;s.b.classList.toggle('at-b',atB)}
+      });
+      if(moving)sKick();
+    }
+    function sKick(){if(!sRun){sRun=true;requestAnimationFrame(sTick)}}
+    function setPin(){var on=pinOk();root.classList.toggle('pin',on);if(on){measure();stages.forEach(function(s){s.cur=-1});sKick()}}
+    W.addEventListener('scroll',sKick,{passive:true});
+    W.addEventListener('resize',function(){setPin()});
+    setPin();
+  }catch(e){fail('brand stages',e);root.classList.remove('pin')}
 
   /* desktop: logo tiles tilt toward the pointer, with a soft glare */
   try{
@@ -1268,7 +1415,7 @@ html:not(.js) .pf-facts li>span{opacity:1;transform:none}
         if(d.hidden)return;
         if(lit){lit.classList.remove('lit');lit=null}
         var vh2=W.innerHeight||800,tiles=[];
-        [].forEach.call(d.querySelectorAll('.pf-lvs'),function(s){var r=s.getBoundingClientRect(),p=parseFloat(s.style.getPropertyValue('--p')||'1');if(r.top<vh2*.85&&r.bottom>vh2*.1&&p>.99)tiles=tiles.concat([].slice.call(s.querySelectorAll('.pf-lv')))});
+        [].forEach.call(d.querySelectorAll('.pf-lvs'),function(s){var r=s.getBoundingClientRect(),b=s.closest('.pf-brand'),ready=!root.classList.contains('pin')||(b&&parseFloat(b.style.getPropertyValue('--t')||'0')>.97);if(r.top<vh2*.9&&r.bottom>vh2*.1&&ready)tiles=tiles.concat([].slice.call(s.querySelectorAll('.pf-lv')))});
         if(!tiles.length)return;
         lit=tiles[turn++%tiles.length];lit.classList.add('lit');
       },1500);

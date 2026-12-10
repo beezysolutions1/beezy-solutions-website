@@ -226,7 +226,7 @@ try {
     const page = await newPage({ ...devices['Pixel 7'], reducedMotion: 'reduce' });
     await page.goto(BASE + '/portfolio.html');
     await page.evaluate(() => document.querySelector('#riya .pf-lvs').scrollIntoView({ block: 'end' })); await sleep(600);
-    const vis = await page.evaluate(() => { const b = document.getElementById('riya'); return [...b.querySelectorAll('.pf-lv, .pf-media, .pf-sw, h3 .w > span')].every((el) => +getComputedStyle(el).opacity > .95); });
+    const vis = await page.evaluate(() => { const b = document.getElementById('riya'); return !document.documentElement.classList.contains('pin') && [...b.querySelectorAll('.pf-lv, .pf-media, .pf-sw, .pf-story, h3 .w > span')].every((el) => +getComputedStyle(el).opacity > .95); });
     check('portfolio brands still appear with reduced motion (battery saver)', vis);
     await page.ctx.close();
   }
@@ -282,14 +282,18 @@ try {
     await page.click('#langBtn'); await sleep(300);
     const ctaAr = await page.evaluate(() => decodeURIComponent(document.querySelector('.pf-end a[data-wa]').href));
     check('…and in Arabic for Arabic visitors', ctaAr.includes('الهوية التجارية'), ctaAr);
-    // the brand animation follows the scroll: it plays scrolling down and rewinds scrolling up
+    // each brand holds on screen while its scroll track passes: it plays scrolling down and rewinds scrolling up
+    const pinned = await page.evaluate(() => document.documentElement.classList.contains('pin'));
+    check('brand stages are pinned on a normal phone screen', pinned);
     for (const id of ['zen', 'bf']) {
-      await page.evaluate((i) => document.querySelector('#' + i + ' .pf-lvs').scrollIntoView({ block: 'center' }), id); await sleep(1500);
-      const ok = await page.evaluate((i) => ['.pf-media', '.pf-text', '.pf-lvs'].every((s) => parseFloat(document.querySelector('#' + i + ' ' + s).style.getPropertyValue('--p') || '1') > .999) && [...document.querySelectorAll('#' + i + ' .pf-lv, #' + i + ' .pf-sw, #' + i + ' .pf-media, #' + i + ' .pf-story')].every((el) => +getComputedStyle(el).opacity > .95), id);
-      check(`brand "${id}" is fully in place once scrolled into view`, ok);
+      await page.evaluate((i) => { const a = document.getElementById(i); scrollTo(0, a.getBoundingClientRect().top + scrollY + (a.offsetHeight - innerHeight) * .99); }, id); await sleep(2200);
+      const ok = await page.evaluate((i) => { const a = document.getElementById(i); return parseFloat(a.style.getPropertyValue('--t')) > .97 && [...a.querySelectorAll('.pf-lv, .pf-lv img')].every((el) => +getComputedStyle(el).opacity > .95) && new DOMMatrix(getComputedStyle(a.querySelector('.pf-media')).transform).a > .98; }, id);
+      check(`brand "${id}" ends with the full mockup and every logo version in place`, ok);
     }
-    const back = await page.evaluate(async () => { const el = document.querySelector('#kadij .pf-lvs'); scrollTo(0, el.getBoundingClientRect().top + scrollY - innerHeight + 10); await new Promise((r) => setTimeout(r, 1200)); return +getComputedStyle(el.querySelector('.pf-lv')).opacity; });
-    check('…and is still folded away while it is only just entering the screen', back < .5, `opacity ${back}`);
+    const start = await page.evaluate(async () => { const a = document.getElementById('kadij'); scrollTo(0, a.getBoundingClientRect().top + scrollY); await new Promise((r) => setTimeout(r, 1600)); return { scale: new DOMMatrix(getComputedStyle(a.querySelector('.pf-media')).transform).a, tile: +getComputedStyle(a.querySelector('.pf-lv')).opacity }; });
+    check('…and starts small, with the logo versions still hidden, when it first pins', start.scale < .75 && start.tile < .05, JSON.stringify(start));
+    const mid = await page.evaluate(async () => { const a = document.getElementById('kadij'); scrollTo(0, a.getBoundingClientRect().top + scrollY + (a.offsetHeight - innerHeight) * .45); await new Promise((r) => setTimeout(r, 1800)); return +getComputedStyle(a.querySelector('.pf-a')).opacity; });
+    check('…with the story readable part-way through', mid > .95, `opacity ${mid}`);
     const order = await page.evaluate(() => [...document.querySelectorAll('#pfPosters [data-full]')].slice(0, 4).map((e) => e.getAttribute('data-full').replace(/^.*\/pt-|\.webp$/g, '')));
     check('posters start with Samsung, Prizor, then the Arabic posters', order.join() === 's26,prizor,ar-zahrah,ar-kerala', order.join());
     await page.evaluate(() => document.getElementById('creatives').scrollIntoView()); await sleep(600);
