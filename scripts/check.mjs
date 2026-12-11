@@ -2,8 +2,8 @@
 /*
  * Pre-deploy safety check for www.beezysolutions.in
  *
- * Netlify runs this before every deploy (see netlify.toml). If it finds a problem it exits
- * with an error, Netlify cancels the deploy, and the last working version of the site stays
+ * Vercel runs this before every deploy (see vercel.json). If it finds a problem it exits
+ * with an error, Vercel cancels the deploy, and the last working version of the site stays
  * live. No dependencies: plain Node 18+.
  *
  * Run it yourself with:  node scripts/check.mjs
@@ -86,13 +86,12 @@ for (const page of PAGES) {
   const dup = pageIds.filter((v, i) => pageIds.indexOf(v) !== i);
   if (dup.length) fail(page, `duplicate id(s): ${[...new Set(dup)].join(', ')}`);
   const required = ['nav', 'navLinks', 'menuBtn', 'langBtn', 'themeBtn', 'wa', 'waFab', 'waCard', 'waGo', 'waClose'];
-  if (page === 'index.html') required.push('enquiry', 'f-name', 'f-phone', 'f-service', 'f-source', 'f-lang', 'rot', 'reel', 'rvTrack', 'rvRail', 'lightbox', 'heroInner', 'statement', 'field', 'glow', 'contact');
+  if (page === 'index.html') required.push('enquiry', 'f-name', 'f-phone', 'f-service', 'rot', 'reel', 'rvTrack', 'rvRail', 'lightbox', 'heroInner', 'statement', 'field', 'glow', 'contact');
   for (const id of required) if (!pageIds.includes(id)) fail(page, `element id="${id}" is missing (the page's scripts depend on it)`);
 
-  // the enquiry form must stay wired to Netlify Forms and WhatsApp
+  // the enquiry form must stay wired to WhatsApp
   if (page === 'index.html') {
-    if (!/<form[^>]*id="enquiry"[^>]*data-netlify="true"/.test(html)) fail(page, 'enquiry form lost its data-netlify="true" attribute (leads would not be saved)');
-    if (!/name="form-name" value="enquiry"/.test(html)) fail(page, 'enquiry form lost its hidden form-name field (leads would not be saved)');
+    if (!/<form[^>]*id="enquiry"/.test(html)) fail(page, 'the enquiry form is missing');
     if (!html.includes(`wa.me/${WHATSAPP}?text=`)) fail(page, 'enquiry form no longer sends to the WhatsApp number');
   }
 
@@ -101,7 +100,7 @@ for (const page of PAGES) {
     if (!u.includes(`wa.me/${WHATSAPP}`)) fail(page, `WhatsApp link with a different number: ${u}`);
   }
 
-  // every local file the page uses must exist (Netlify is case-sensitive, so this checks exact case)
+  // every local file the page uses must exist (the host is case-sensitive, so this checks exact case)
   const urls = [
     ...attrValues(html, 'href'), ...attrValues(html, 'src'), ...attrValues(html, 'data-full'), ...attrValues(html, 'poster'),
     ...attrValues(html, 'srcset').flatMap((s) => s.split(',').map((x) => x.trim().split(/\s+/)[0])),
@@ -159,14 +158,17 @@ if (existsSync(join(ROOT, 'sitemap.xml'))) {
 if (existsSync(join(ROOT, 'robots.txt')) && !/Sitemap:\s*https:\/\/www\.beezysolutions\.in\/sitemap\.xml/.test(read('robots.txt'))) {
   fail('robots.txt', 'no longer points Google to the sitemap');
 }
-if (existsSync(join(ROOT, 'netlify.toml'))) {
-  for (const [, to] of read('netlify.toml').matchAll(/^\s*to\s*=\s*"([^"]+)"/gm)) {
+if (existsSync(join(ROOT, 'vercel.json'))) {
+  let cfg = null;
+  try { cfg = JSON.parse(read('vercel.json')); } catch (e) { fail('vercel.json', `not valid JSON: ${e.message}`); }
+  for (const r of cfg?.redirects || []) {
+    const to = r.destination || '';
     const p = localPath(to);
-    if (p && !existsSync(join(ROOT, p))) fail('netlify.toml', `redirects to ${to}, which doesn't exist`);
+    if (p && !existsSync(join(ROOT, p))) fail('vercel.json', `redirects to ${to}, which doesn't exist`);
     const frag = to.split('#')[1];
-    if (frag && !indexIds.has(frag)) fail('netlify.toml', `redirects to ${to} but the home page has no id="${frag}"`);
+    if (frag && !indexIds.has(frag)) fail('vercel.json', `redirects to ${to} but the home page has no id="${frag}"`);
   }
-}
+} else fail('vercel.json', 'file is missing (Vercel would publish the repository without the site settings)');
 
 /* ---- report ---- */
 for (const w of warnings) console.log(`  warning  ${w}`);

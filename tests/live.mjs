@@ -3,7 +3,7 @@
  *
  * GitHub runs this every 6 hours (see .github/workflows/site-checks.yml) and emails the
  * repository owner if anything fails, so problems are noticed before visitors notice them.
- * Catches: site down, Netlify problems, HTTPS certificate about to expire, domain about to
+ * Catches: site down, hosting (Vercel) problems, HTTPS certificate about to expire, domain about to
  * expire, DNS changes that break www / non-www, the enquiry form disappearing.
  *
  * Run it yourself:  node tests/live.mjs      (plain Node 18+, no dependencies)
@@ -13,7 +13,7 @@ import tls from 'node:tls';
 const SITE = 'https://www.beezysolutions.in';
 const APEX = 'https://beezysolutions.in';
 const DOMAIN = 'beezysolutions.in';
-const CERT_MIN_DAYS = 14;     // Netlify renews certificates ~30 days before expiry; under 14 means renewal is failing
+const CERT_MIN_DAYS = 14;     // Vercel renews certificates ~30 days before expiry; under 14 means renewal is failing
 const DOMAIN_MIN_DAYS = 30;   // a month's notice to renew the domain at Hostinger
 
 const problems = [];
@@ -39,7 +39,7 @@ await step('home page', async () => {
   if (r.status !== 200) return bad(`home page returned ${r.status} (expected 200)`);
   ok(`home page is up (${r.ms} ms)`);
   if (r.ms > 5000) notes.push(`home page took ${r.ms} ms to load`);
-  for (const [what, needle] of [['company name', 'Beezy Solutions'], ['enquiry form', 'id="enquiry"'], ['Netlify Forms hook', 'data-netlify="true"'], ['WhatsApp number', 'wa.me/919037811776']]) {
+  for (const [what, needle] of [['company name', 'Beezy Solutions'], ['enquiry form', 'id="enquiry"'], ['WhatsApp number', 'wa.me/919037811776']]) {
     if (r.body.includes(needle)) ok(`${what} is on the page`); else bad(`${what} is missing from the live home page`);
   }
 });
@@ -54,6 +54,13 @@ for (const path of ['/portfolio.html', '/privacy.html', '/terms.html', '/sitemap
 await step('missing pages', async () => {
   const r = await get(SITE + '/this-page-should-not-exist-' + Date.now());
   if (r.status === 404 && r.body.includes('Beezy')) ok('missing pages show the branded 404 page'); else bad(`missing pages return ${r.status} instead of the branded 404 page`);
+});
+
+await step('tooling is not public', async () => {
+  for (const p of ['/scripts/check.mjs', '/tests/live.mjs', '/README.md', '/vercel.json']) {
+    const r = await get(SITE + p);
+    if (r.status === 404) ok(`${p} is not public`); else bad(`${p} returned ${r.status} (it should not be on the live site)`);
+  }
 });
 
 for (const path of ['/nfc-card', '/nfc-card.html']) {
@@ -80,7 +87,7 @@ for (const host of ['www.beezysolutions.in', 'beezysolutions.in']) {
       s.end();
       if (!s.authorized) { bad(`HTTPS certificate for ${host} is not trusted: ${s.authorizationError}`); return resolve(); }
       const left = days(new Date(cert.valid_to));
-      if (left < CERT_MIN_DAYS) bad(`HTTPS certificate for ${host} expires in ${left} days (Netlify should have renewed it; check Domain management → HTTPS)`);
+      if (left < CERT_MIN_DAYS) bad(`HTTPS certificate for ${host} expires in ${left} days (Vercel should have renewed it; check the project's Settings → Domains)`);
       else ok(`HTTPS certificate for ${host} is valid for ${left} more days`);
       resolve();
     });

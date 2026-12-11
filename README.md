@@ -11,12 +11,13 @@ A static site with no build step: plain HTML, CSS and JavaScript.
 | `index.html` | Home: work, services, Google reviews, approach, enquiry form |
 | `terms.html` | Terms & Conditions |
 | `privacy.html` | Privacy Policy |
-| `404.html` | Page-not-found page (Netlify serves it for any missing URL; uses root-absolute links) |
+| `404.html` | Page-not-found page (Vercel serves it for any missing URL; uses root-absolute links) |
 | `assets/` | Client logos, flags, platform logos and portfolio images (WebP/SVG) |
 | `robots.txt`, `sitemap.xml` | Search engine files |
 | `og-image.png` | 1200×630 preview image shown when the site is shared on WhatsApp, LinkedIn, Facebook, X |
 | `favicon.*`, `apple-touch-icon.png`, `icon-*.png`, `site.webmanifest` | Browser, iPhone and Android icons |
-| `netlify.toml` | Netlify settings: security headers and caching |
+| `vercel.json` | Vercel settings: build steps, redirects, security headers and caching |
+| `scripts/build.mjs` | Copies only the website files into `dist/`, the folder Vercel publishes |
 
 ## Features
 
@@ -39,16 +40,16 @@ python3 -m http.server 8000
 Upload the repository contents to any static host so that `index.html` sits at the web root:
 
 - **cPanel / Hostinger / GoDaddy**: upload to `public_html`
-- **Netlify / Vercel / Cloudflare Pages**: import this repository, no build command, publish directory `/`
+- **Vercel** (current host): the project is linked to this repository; every push to `main` runs the check, builds `dist/` and publishes it. Settings live in `vercel.json`.
 - **GitHub Pages**: Settings → Pages → deploy from the `main` branch, root folder (requires a public repo on the free plan)
 
 ## Safety nets (why the site doesn't break)
 
-1. **Pre-deploy check — `scripts/check.mjs`.** Netlify runs it before every deploy. It checks that
+1. **Pre-deploy check — `scripts/check.mjs`.** Vercel runs it before every deploy. It checks that
    every linked file exists (with exact upper/lower case), every script is valid JavaScript, the
    structured data is valid, HTML tags are closed, in-page links point at real sections, every
-   WhatsApp link uses 919037811776, and the enquiry form is still wired to Netlify Forms. If
-   anything is wrong, **Netlify cancels the deploy and the last working version stays live**.
+   WhatsApp link uses 919037811776, and the enquiry form is still in place. If
+   anything is wrong, **Vercel cancels the deploy and the last working version stays live**.
    Run it yourself: `node scripts/check.mjs`.
 
 2. **Browser tests — `tests/site.test.mjs`.** GitHub runs them on every push (Actions tab →
@@ -66,4 +67,4 @@ Upload the repository contents to any static host so that `index.html` sits at t
    a script of its own, so if one part ever fails, the menu, language switch, form and WhatsApp
    button keep working, and no content is ever left invisible.
 
-`/scripts`, `/tests` and `/.github` are blocked from the public site in `netlify.toml`.
+`/scripts`, `/tests`, `/.github` and these notes are never published: `scripts/build.mjs` copies only the website into `dist/`.

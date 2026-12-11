@@ -19,10 +19,9 @@ const AXE = await readFile(require.resolve('axe-core/axe.min.js'), 'utf8');
 const ROOT = join(dirname(fileURLToPath(import.meta.url)), '..');
 const WA = 'https://wa.me/919037811776?text=';
 
-/* ---------- a tiny static server that behaves like Netlify (404.html for missing pages) ---------- */
+/* ---------- a tiny static server that behaves like the host (404.html for missing pages) ---------- */
 const TYPES = { '.html': 'text/html; charset=utf-8', '.css': 'text/css', '.js': 'text/javascript', '.svg': 'image/svg+xml', '.png': 'image/png', '.webp': 'image/webp', '.ico': 'image/x-icon', '.json': 'application/json', '.webmanifest': 'application/manifest+json', '.xml': 'application/xml', '.txt': 'text/plain' };
 const server = createServer(async (req, res) => {
-  if (req.method === 'POST') { res.writeHead(200); res.end('ok'); return; }   // Netlify Forms stand-in
   let p = decodeURIComponent(new URL(req.url, 'http://x').pathname);
   if (p.endsWith('/')) p += 'index.html';
   const file = join(ROOT, p);
@@ -170,8 +169,6 @@ try {
   group('Enquiry form → WhatsApp (the most important part of the site)');
   {
     const page = await newPage({ ...devices['Pixel 7'] });
-    const posts = [];
-    page.on('request', (r) => { if (r.method() === 'POST') posts.push(r.postData() || ''); });
     await page.goto(BASE + '/');
     await page.evaluate(() => { window.__opened = []; window.open = (u) => { window.__opened.push(u); return {}; }; });
     await page.evaluate(() => document.getElementById('enquiry').scrollIntoView({ block: 'center' }));
@@ -196,7 +193,6 @@ try {
     check('a filled-in form opens WhatsApp once', urls.length === 1 && urls[0].startsWith(WA), `${urls.length} opened`);
     const msg = urls[0] ? decodeURIComponent(urls[0].slice(WA.length)) : '';
     check('the WhatsApp message carries every detail intact', ['Test Person', '+91 98765 43210', 'Acme & Co', 'Logo #1 + website?'].every((t) => msg.includes(t)), JSON.stringify(msg));
-    check('the lead is also sent to Netlify Forms', posts.some((p) => p.includes('form-name=enquiry') && p.includes('Test+Person')));
     await page.evaluate(() => { window.__opened = []; });
     await sleep(2100);
     await page.click('#enquiry button[type=submit]'); await page.click('#enquiry button[type=submit]'); await page.click('#enquiry button[type=submit]'); await sleep(300);

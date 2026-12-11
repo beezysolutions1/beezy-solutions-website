@@ -25,7 +25,7 @@ jobs:
       - uses: actions/setup-node@v4
         with:
           node-version: 20
-      - name: Pre-deploy check (same one Netlify runs)
+      - name: Pre-deploy check (same one Vercel runs)
         run: node scripts/check.mjs
       - name: Install test tools
         run: npm ci --prefix tests
