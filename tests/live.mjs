@@ -66,7 +66,7 @@ await step('tooling is not public', async () => {
 for (const path of ['/nfc-card', '/nfc-card.html']) {
   await step(`old NFC page redirect ${path}`, async () => {
     const r = await get(SITE + path);
-    if (r.status === 301 && /\/#services$/.test(r.location)) ok(`${path} still redirects to services`); else bad(`${path} returned ${r.status} → ${r.location || 'nowhere'} (expected 301 → /#services)`);
+    if ([301, 308].includes(r.status) && /\/#services$/.test(r.location)) ok(`${path} still redirects to services`); else bad(`${path} returned ${r.status} → ${r.location || 'nowhere'} (expected a permanent redirect → /#services)`);
   });
 }
 
